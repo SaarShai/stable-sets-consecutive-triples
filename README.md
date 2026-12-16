@@ -63,3 +63,7 @@ Please cite the paper as follows until an arXiv identifier is available.
 ```
 
 Machine-readable citation data is in `CITATION.cff`.
+
+## Licence
+
+The Lean files in `lean/` are under the MIT License (see `LICENSE`). The paper is under CC BY 4.0 (see `LICENSE-CC-BY-4.0.md`).

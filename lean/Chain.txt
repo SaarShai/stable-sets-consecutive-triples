@@ -1,0 +1,6 @@
+'Shai.Chain.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shai.Chain.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shai.Chain.last_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shai.Chain.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shai.Chain.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shai.Chain.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]

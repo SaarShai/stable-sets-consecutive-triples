@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,array}
+\definecolor{ink}{HTML}{123B52}
+\definecolor{tone}{HTML}{13685E}
+\usepackage[colorlinks=true,citecolor=tone,linkcolor=ink,urlcolor=tone,pdftitle={Sharp density thresholds for consecutive triples in stable sets},pdfauthor={Saar Shai}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\sffamily\color{ink}Sharp density thresholds for consecutive triples}
+\fancyhead[R]{}
+\fancyfoot[L]{\small\sffamily\color{ink}\strut 15 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\strut\thepage}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\widehat{\mathbb Z}}\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\operatorname{av}}\newcommand{\GM}{\operatorname{GM}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\dd}{\mathrm d}
+\newcommand{\HH}{\mathcal H}\newcommand{\cI}{\mathcal I}
+\newcommand{\xp}{\mathcal X}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\heading}[1]{\par\medskip\noindent{\color{ink}\sffamily\bfseries #1}\quad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Sharp density thresholds for consecutive triples in stable sets}\par\vspace{8pt}
+{\large Saar Shai}\par
+\end{center}
+\begin{abstract}
+Let $A$ be a set of positive integers with local density $\delta$ in fixed residue classes. Suppose that for each fixed positive integer $d$ the set of $n$ with $\one_A(dn)\ne\one_A(n)$ has density zero. If $\delta>1/6$, then $n+1,n+2,n+3$ all lie in $A$ for a set of $n$ of positive lower density. The constant $1/6$ is sharp: an explicit stable set of local density $1/6$ has no three consecutive members. For weakly stable sets the sharp threshold is $1/4$, again with an explicit example. Our local density condition is equivalent to uniform distribution in short intervals in the sense of Tao and Teräväinen. Under it they showed that density at least $1/3$ suffices for identical weakly stable inputs. Both sufficient conditions extend to any three distinct fixed shifts. The examples show sharpness for consecutive triples. For each fixed odd common difference $d$, the $1/4$ example with a deletion depending on $d$ also shows sharpness. As an application, for any three distinct fixed shifts $h_j$, the largest prime factors of $n+h_1,n+h_2,n+h_3$ all exceed the power $233/250$ of their integers for a positive lower proportion of $n$. For $9/10$ the numerical step is a short calculation by hand. The obstruction with no weight gives every exponent below $\exp(-1/6)$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Call a set $A\subset\N$ \emph{stable} if $f=\one_A$ satisfies $f(dm)=f(m)$ for each fixed integer $d\ge1$ outside an exceptional set of natural density zero that may depend on $d$. Say it has \emph{local density} $\delta$ in fixed residue classes if for every integer $q\ge1$ and residue $a$,
+\begin{equation}\label{short}
+ \lim_{H\to\infty}\limsup_{N\to\infty}
+ \frac1N\sum_{n=1}^N\left|
+ \frac1H\sum_{j=1}^H f(n+j)\one_{n+j\equiv a\bmod q}
+ -\frac{\delta}{q}\right|=0 .
+\end{equation}
+This implies ordinary density $\delta$ by taking $q=1$ and averaging. Condition \eqref{short} is equivalent to uniform distribution in short intervals with density $\delta$ in the sense of \cite[Definition 1.7]{TT}. Indeed, for integral $H$ and $n<y<n+1$ the integers in $[y,y+H]$ are exactly $n+1,\ldots,n+H$. Shifting the range of $n$ by one costs $O(1/N)$, and rounding a real $H$ or $x$ costs $O(1/H)$ or $O(1/x)$. It also suffices to test stability at primes as in \cite[Definition 1.4]{TT}. Factor $d$ into primes and telescope the changes. The preimage of a set of density zero under multiplication by a fixed integer has density zero. Write
+\[
+ \underline d(A)=\liminf_{X\to\infty}X^{-1}|A\cap[1,X]|
+\]
+for lower natural density.
+\begin{theorem}\label{stableth}
+If $A$ is stable and satisfies \eqref{short} with $\delta>1/6$, then
+\[
+ \underline d\{n:n+1,n+2,n+3\in A\}>0 .
+\]
+There is a stable set satisfying \eqref{short} with $\delta=1/6$ and no three consecutive members.
+\end{theorem}
+Tao and Teräväinen \cite[Definition 1.6]{TT} call $A$ \emph{weakly stable} if, for each $x$, one set $B_x$ serves every fixed prime $p$: $\one_{B_x}(pn)=\one_A(n)$ for all but $o(x)$ integers $n\le x$ with $p\nmid n$. We recall the definition in Section~\ref{weak}. Weak stability changes the sharp density.
+\begin{theorem}\label{weakth}
+Suppose $A$ is weakly stable and has local density $\delta$ in the sense of \eqref{short}. If $\delta>1/4$, then, for every fixed positive integer $d$,
+\[
+         \underline d\{n:n,n+d,n+2d\in A\}>0 .
+\]
+There exists a weakly stable set satisfying \eqref{short} with $\delta=1/4$ and no three consecutive members. One may even take $B_x=A$.
+\end{theorem}
+The sufficient conditions extend to unequal gaps. In particular, the positive direction of Theorem~\ref{weakth} is the case $(0,d,2d)$ of the next result.
+\begin{theorem}\label{anythree}
+Let $h_1,h_2,h_3$ be any three distinct fixed integers. Under \eqref{short}, a stable set with $\delta>1/6$ or a weakly stable set with $\delta>1/4$ satisfies
+\[
+             \underline d\{n:n+h_i\in A\text{ for }1\le i\le3\}>0.
+\]
+In this formula disregard the finite initial range with nonpositive arguments.
+\end{theorem}
+
+\heading{Scope of sharpness.}
+The examples at $1/6$ and $1/4$ have no three consecutive members. So both constants are sharp for consecutive triples. Fix an odd $d$. The parity construction of Section~\ref{weak}, with the deletion adapted to common difference $d$, gives a weakly stable set of local density $1/4$ with no triple $n,n+d,n+2d$. So $1/4$ is sharp in Theorem~\ref{weakth} for each odd $d$, with an example that depends on $d$. For even $d$ the three parity centers coincide, and we make no sharpness assertion. For the stable threshold $1/6$ we assert sharpness only for consecutive triples. For three arbitrary shifts, Theorem~\ref{anythree} gives only the sufficient direction. The examples show that $1/6$ and $1/4$ cannot be lowered for a bound uniform over all patterns. We make no assertion that each individual pattern has the same critical density.
+
+\heading{Largest prime factors.}
+Let $P^+(n)$ denote the largest prime factor of $n>1$, and put $P^+(1)=1$.
+\begin{theorem}\label{primeth}
+For $\gamma=9/10$,
+\[
+ \underline d\{n\ge1: P^+(n+j)>(n+j)^\gamma\text{ for }1\le j\le3\}>0 .
+\]
+The conclusion also holds at $\gamma=233/250=.932$. For either exponent it holds with $1,2,3$ replaced by any three distinct fixed integer shifts $h_1,h_2,h_3$, omitting the finite initial range with nonpositive arguments.
+\end{theorem}
+For $\gamma=9/10$ the entire numerical argument is one integral, given in Section~\ref{sec:square}. At $9/10$ the one-site density is only $-\log(.9)=.10536\ldots$, well below $1/6$. The square weight in Section~\ref{sec:square} gives a lower bound greater than $1/6$ for the measure of the support of a conditional probability. Tao and Teräväinen \cite[Theorem 1.12]{TT} proved positivity for $\gamma<\exp(-1/3)$ with the common cutoff $n^\gamma$. Using $(n+j)^\gamma$ instead changes only a set of density zero, by the prime-band estimate of Section~\ref{sec:limit}. The endpoint $\gamma=\exp(-1/3)$ also follows from the first conclusion of their Theorem 1.9 with identical inputs. This uses the local density verified after Corollary~\ref{critcor}, under the heading on the comparison with Tao and Teräväinen. The obstruction of Theorem~\ref{stableth} with no weight reaches every $\gamma<\exp(-1/6)$, as recorded in Corollary~\ref{critcor}.
+
+\heading{Context.}
+Erd\H{o}s and Pomerance \cite{EP} studied consecutive largest prime factors. See also Wang \cite{Wang}. Balog \cite{Balog} posed the consecutive-pair problem for stable sets in 1982, as recorded in \cite[p.~8]{TT}. Hildebrand \cite{H85} proved the pair criterion at every positive lower density. For $k\ge3$ his longer-run theorem \cite{H89} gives $k$ members at any fixed shifts above lower density $1-1/(k-1)$. See \cite[p.~9]{TT} and \cite[Theorem 1.2]{McN}. For triples this is density above $1/2$, reaching $\gamma<e^{-1/2}$. Tao and Teräväinen \cite[Theorems 1.8 and 1.9]{TT} treated three possibly different weakly stable sets that are uniformly distributed in short intervals \cite[Definition 1.7]{TT}. That definition is equivalent to \eqref{short}. For three identical inputs their theorems give consecutive triples when $\delta\ge1/3$. At equality, identify the three indices modulo three. The union in the first conclusion of their Theorem 1.9 consists of copies of the same pattern. The additional hypotheses in its second conclusion are unnecessary here. Their Section 6 treats the local condition for the largest-factor sets. For identical inputs under \eqref{short}, Theorem~\ref{weakth} gives the sufficient condition $\delta>1/4$. Stable sets are weakly stable with $B_x=A$ \cite[p.~10]{TT}. For these sets Theorem~\ref{stableth} requires only $\delta>1/6$. Both new thresholds are sharp for consecutive triples. McNamara \cite[Theorem 1.6]{McN} constructed a stable set of density $1/2$ with no consecutive triple. So some hypothesis beyond density and stability is needed.
+
+\heading{Conditional results and a companion manuscript.}
+The joint Dickman law reported in \cite{JD} concerns two sites. Assuming GRH for Dirichlet $L$-functions, Pouly \cite[Theorem 1.4 and Corollary 6.1]{Pouly} proposes independent limiting factor lists for any fixed number of positive-slope integral affine forms with distinct roots. His argument extends that of Vojdanovski \cite{Voj}, who uses the Dirichlet case of \cite[Corollary 1.2]{ERH} in the prime-sum estimate of \cite[Section A.20]{Voj}. The authors of \cite{ERH} claim the extended Riemann hypothesis for Dedekind zeta functions and report a Lean proof of GRH for primitive Dirichlet characters. If so, the GRH premise of \cite[Corollary 6.1]{Pouly} holds. For $n+j$, projection of that joint law to the largest entries and dyadic summation would give ordinary density $(-\log\gamma)^3$ for $1/2\le\gamma<1$. This would give much stronger prime-factor exponents than Theorem~\ref{primeth}. On page 50, \cite{Pouly} calls the extension to complex arrays in Proposition 2.1, in particular Lemma 10.2, a proposed argument. It states that the Lean developments on Chowla correlations do not verify this extension, and it claims no independent human review. We do not assess or rely on this chain, and we make no priority claim for prime-factor exponents. Theorems~\ref{stableth}--\ref{anythree} concern arbitrary stable and weakly stable sets. A joint law for the largest prime factors of consecutive integers does not imply them. A companion manuscript in preparation \cite{CompB} treats the exponent $47/50$ for three consecutive integers by signed tests beyond squares. That exponent is not claimed or used here.
+
+\heading{The method.}
+Two-site independence does not force a triple. We measure the support of a conditional probability on an ergodic rotation. For a stable set, if triples disappear, a chain of forbidden progressions bounds the essential infimum of the fiber support masses by $1/6$ in almost every component. For prime factors, a weight with constant projection gives a larger lower bound despite the small density. To control its projection we count divisors at up to four distinct shifts.
+
+\heading{How to read the proof.}
+Sections~\ref{sec:limit}--\ref{geometry} prove the obstruction and the positive direction of Theorem~\ref{stableth}. Section~\ref{endpoint} gives the example at $1/6$. Section~\ref{weak} proves Theorem~\ref{weakth}. Section~\ref{arbitrary} proves Theorem~\ref{anythree} and the shift clause of Theorem~\ref{primeth}. Sections~\ref{sec:prime} and~\ref{sec:square} give the prime-factor application. No step uses a numerical certificate. The case $233/250$ uses one exact polynomial integral. The only forward input to the argument in Section~\ref{arbitrary} for prime factors is the one-site support bound \eqref{bound} and its evaluation in Sections~\ref{sec:prime}--\ref{sec:square}. The calculations are independent of the three offsets in the contradiction argument. We use the binary correlation theorem \cite[Theorem 1.4]{T}, the prime-step formula \cite[Proposition 2.6]{TT} and the entropy decrement of \cite{Entropy,Struct}. Section~\ref{endpoint} uses the van der Corput inequalities \cite{VdC}. The sumset inequality \eqref{conn} and the correspondence of Section~\ref{weak} are proved in the text. We assume no three-site independence for the largest-factor events. The factorization proved in Section~\ref{sec:prime} concerns auxiliary divisor sums. Neither GRH nor any recent conditional result enters.
+
+\heading{Local notation.} A few letters are reused and declared where they appear. $D$ is $\D$ in Sections~\ref{sec:limit}--\ref{sec:common} and~\ref{arbitrary}, and an exponent sum in \eqref{matching}. $D_0$ is a deleted set in Section~\ref{endpoint} and a bound on shifts in Sections~\ref{weak} and~\ref{arbitrary}, and $D_P=\sum_{p\le P}1/p$ in Section~\ref{weak}. $R$ is the profinite residue coordinate, and $R_2$ is a marked sum in Section~\ref{sec:square}. $q$ is a modulus in \eqref{short} and Sections~\ref{sec:common}--\ref{sec:prime}, and the squared norm $\E B^2$ in Section~\ref{sec:square}, and $q_n$ is a sum of fractions in Sections~\ref{geometry} and~\ref{arbitrary}. $m$ is a dilation in Sections~\ref{sec:limit}--\ref{sec:common}. $S$ is the shift, and $S_1$ is a marked sum in Section~\ref{sec:square}. $D_2$ is also a marked sum in Section~\ref{sec:square}. $H$ is a nonnegative weight, a window length in \eqref{short} and Section~\ref{weak}, and the subgroup $\ker 2^r$ in Section~\ref{geometry}. $T(\cdot,\cdot,\cdot)$ is the trilinear form, $T$ alone is a power of the shift in Section~\ref{sec:rot}, and $T_j$ is a frequency in Sections~\ref{endpoint} and~\ref{weak}. $\mu$ is the stationary law, but a second list in \eqref{matching}. $\Phi_0$ is a nonnegative function on $K$ in Sections~\ref{sec:common} and~\ref{arbitrary}, and $\Phi$ is the functional of Section~\ref{geometry}.
+
+\newpage
+\section{A logarithmic limit with no triples}\label{sec:limit}
+For the arithmetic results first take $A=\{m:P^+(m)>m^\gamma\}$, $1/2<\gamma<1$. For a band also impose $P^+(m)\le m^\beta$, $\gamma<\beta<1$. The band case is used in the companion manuscript \cite{CompB}. In these cases and in Theorem~\ref{stableth} set $f=\one_A$. Changes to finitely many inputs will be immaterial. For every fixed $d\ge1$,
+\begin{equation}\label{stable}
+ f(dm)=f(m)\quad\text{outside a set of natural density zero.}
+\end{equation}
+For Theorem~\ref{stableth} this is a hypothesis. For the arithmetic cases primes from $d$ eventually cannot witness the event. On $X<m\le2X$, a change requires a prime factor in $[X^\gamma,(2dX)^\gamma]$, or the analogous interval at $\beta$ for a band. Its reciprocal prime sum is $o(1)$ by Mertens' theorem. Counting multiples costs an additional $O_d(X^{\gamma-1})$ in relative error, plus $O_d(X^{\beta-1})$ for the band. Dyadic summation proves \eqref{stable}.
+
+Suppose the set of successful starts has lower density zero. For consecutive shifts $1,2,3$, moving the origin to the middle site changes a prefix count by at most two. For any other fixed offsets a fixed translation costs $O(1)$, with the constant allowed to depend on the offsets. Choose integers $x_i\to\infty$ strictly increasing, with $x_1\ge3$, so that the proportions $b_i$ of successful centers up to $x_i$ tend to zero and $b_i+1/x_i\le1/4$ throughout. Put
+\[
+ \omega_i=\min\{\log x_i,(b_i+1/x_i)^{-1/2}\},\qquad I_i=(x_i/\omega_i,x_i].
+\]
+Then $\omega_i\to\infty$. Give each $n\in I_i$ probability proportional to $1/n$. The event of a successful center has total probability at most
+\[
+ \frac{\omega_i b_i}{\log\omega_i+o(1)}=o(1).
+\]
+For a bounded sequence $a_n$ set $A(x)=\sum_{n\le x}a_n$. Partial summation gives
+\[
+ \left|\frac{\sum_{n\in I_i}a_n/n}{\sum_{n\in I_i}1/n}\right|
+ \le (1+O(1/\log\omega_i))\sup_{x\ge\lfloor x_i/\omega_i\rfloor}|A(x)|/x .
+\]
+Thus convergent prefix means transfer by centering, and nonnegative errors with small prefix limsup have the same upper bound here. The window is chosen along an arbitrary sequence witnessing lower density zero. A contradiction for its subsequential law rules out that sequence. This is why the conclusions concern lower natural density, although the correlations below have logarithmic weights.
+
+\heading{Stationary law.}
+Retain $R=n\in D=\D$ and all bits $f(n+j)$ for $j\in\Z$. For the square argument fix in advance the weight $H$ of Section~\ref{sec:square} and its countable family of truncations from that section. Index $H$ by zero and its truncations by $k\ge1$. Retain each at every shift. If $M$ bounds all of them, the space is
+\[
+ D\times\{0,1\}^{\Z}\times\prod_{k\ge0}[0,M]^{\Z}.
+\]
+For Theorem~\ref{stableth} omit the last product. Give nonpositive arguments values in the indicated spaces. Compact metrizability gives a subsequential weak limit $\mu$. Retain the indices $i$ for this subsequence. Cylinder products and clopen residue tests pass to this limit. A fixed translation changes the harmonic weights by $o(1)$ in total variation. Thus the invertible map $S$ adding one to $R$ and shifting each word to the left preserves $\mu$. Write $X$ for the origin bit and $X_j=X\circ S^j$. The coordinate $R$ is Haar even in almost every ergodic component, by invariance under addition of one. All Haar measures initially have mass one.
+
+For positive integers $a,m$ write
+\[
+ C(a)=\int X_{-a} X X_a\,\dd\mu,\qquad
+ C_m(a)=\int\one_{m\mid R} X_{-a} X X_a\,\dd\mu .
+\]
+Here $m\mid R$ means $R\in mD$. We have
+\begin{equation}\label{scale}
+ C(1)=0,\qquad mC_m(ma)=C(a).
+\end{equation}
+Indeed substitute $n=mt$ and apply \eqref{stable} at $t-a,t,t+a$. Replacing $I_i/m$ by $I_i$ costs $O_m(1/\log\omega_i)$ in normalized mass. These identities involve only the bits and residues, regardless of the other coordinates. We use them globally, before disintegration.
+
+\section{From prime steps to rotations}\label{sec:rot}
+\begin{lemma}\label{ent}
+We have $\sum_p C(p)^2/p<\infty$, where $p$ runs through primes.
+\end{lemma}
+\begin{proof}
+We adapt the entropy decrement of \cite{Entropy} as in the proof of \cite[Proposition 3.5]{Struct}. For $j\ge1$ and $2^j\le p<2^{j+1}=L$ take the word $W_j=(X_t)_{1-L\le t\le2L}$ and let $Y_j$ be the vector of residues of $R$ at these primes. Earlier blocks form $Y_{<j}$. The entropy $\HH(W\mid Y)$ averages over $Y$. Translating the word preserves this average because it permutes the residue values. Splitting $[1-2L,4L]$ after $L$ gives two translates of the original interval. Thus
+\[
+ \HH(W_{j+1}\mid Y_{\le j})\le 2\HH(W_j\mid Y_{\le j}).
+\]
+With $e_j=2^{-j}\HH(W_j\mid Y_{<j})$ this gives
+\[
+ e_j-e_{j+1}\ge 2^{-j} I(W_j;Y_j\mid Y_{<j}).
+\]
+The right side is summable since $e_j\ge0$. Independence of the distinct prime residues and conditional subadditivity give
+\[
+ \sum_{L/2\le p<L}I(W_j;R\bmod p)
+ \le I(W_j;Y_j)\le I(W_j;Y_j\mid Y_{<j}).
+\]
+The statistic $L^{-1}\sum_{t=1}^L p\one_{p\mid R+t} X_{t-p}X_tX_{t+p}$ lies in $[0,2]$ since at most two selected positions occur. Under the joint law its mean is $pC_p(p)=0$. Under the product of the word and residue marginals its mean is $C(p)$. With natural logarithms Pinsker's inequality bounds $C(p)^2$ by twice the corresponding mutual information. Since $1/p\le 2^{-j}$ on the block, summing gives the lemma.
+\end{proof}
+
+Use normalized reciprocal weights for $\E^{\log}$, including on primes. By Cauchy--Schwarz and $\sum_p1/p=\infty$, the logarithmic prime mean of $C(p)$ tends to zero. The prime-step formula \cite[Proposition 2.6]{TT}, building on Frantzikinakis, Host and Kra \cite{FHK}, equates the limiting logarithmic prime mean of a correlation $\int\prod_{j=1}^3 B_j\circ T^{jd}$ to its limiting logarithmic integer mean with $(d,W)=1$, followed by $w\to\infty$, where $W=\prod_{p\le w}p$. Both averages use reciprocal weights. Here $T$ preserves measure and has a measurable inverse \cite[Definition 2.1]{TT}. The formula holds for any fixed number of bounded functions, with no ergodicity assumption. See pp.~26--27 of \cite{TT} for the prime estimates \cite{GT,GT2,GTZ} and ergodic convergence \cite{HK,Zie}. Apply it to the homeomorphism $T=S^m$, $B_1=B_3=X$ and $B_2=m\one_{m\mid R}X$. Translating the integration variable centers the triple. For every positive integer $d$ this gives $m C_m(md)=C(d)$ by \eqref{scale}, so the left side of the prime-step formula is zero. Thus
+\begin{equation}\label{trans}
+ 0=\lim_{w\to\infty}\lim_{P\to\infty}
+ \E^{\log}_{d\le P,\,(d,W)=1}\, mC_m(md) .
+\end{equation}
+The integer average comes first. This argument avoids a periodic approximation for the individual correlations.
+
+\heading{The rotation in a component.}
+Disintegrate over the ergodic components of $S$. In each relevant component the factor generated by its eigenfunctions, called the Kronecker factor, is a rotation
+\[
+ (r,y)\longmapsto (r+1,y+\theta)\quad\text{on } D\times K
+\]
+with dense orbit and product Haar measure. Here $K$ is a compact connected metrizable abelian group, possibly depending on the component. We justify the splitting and the averaging assertion next.
+
+\subsection*{The rotation and the characteristic factor}
+The group of eigenvalues in $\R/\Z$ is countable by separability. Its torsion is exactly $\mathbb Q/\Z$, already supplied by $R$, since ergodicity makes each eigenspace simple. This divisible subgroup splits off. Indeed, extend its identity to a retraction, one generator at a time. If a least positive multiple of a new generator already belongs to the previous subgroup, divisibility supplies the required root. Otherwise its image is unrestricted. The kernel is torsion-free. The same construction chooses unit-modulus eigenfunctions multiplicatively, starting with the characters of $R$. When a relation first occurs, adjust a scalar phase by a root. The coordinate law on the dual is Haar because every nontrivial character integrates to zero. The dual $K$ of the torsion-free part is connected, as an inverse limit of finite-dimensional tori. Ergodicity forces the rotation to be dense.
+
+Let $\mathcal P$ denote conditional expectation on this factor in the given component, and write $F_r(y)=(\mathcal P X)(r,y)$. For bounded functions on $K$ set
+\[
+ T(A,B,C)=\int_{K^2} A(y-u)B(y)C(y+u)\,\dd y\,\dd u .
+\]
+We also write a set for its indicator. Define the nonnegative function
+\begin{equation}\label{proj}
+ J_m(t)=m\int_{mD} T(F_{r-mt},F_r,F_{r+mt})\,\dd r,\qquad t\in D .
+\end{equation}
+Here $\dd r$ is ambient Haar probability on $D$, so $mD$ has mass $1/m$. For fixed $m$, telescoping the two translated slots bounds $|J_m(t)-J_m(t')|$ by $2m$ times the $L^1(D\times K)$ translation error of $F$ at $(m(t-t'),0)$. In particular $J_m$ is continuous and does not depend on the representative of $F$.
+
+For a fixed class $d=b+Wl$, the component average of the centered product in \eqref{trans} tends to the Haar average of $J_m$ over $b+WD$. Here are details of the projection. A telescoping difference reduces it to a product with one factor $A$ orthogonal to the eigenfunctions. The residue indicator is $S^m$-invariant. It belongs to the factor, so multiplication by it commutes with projection. By translating a different factor to the origin, it suffices to prove that the vectors
+\[
+ v_l=(U^{c_1l}A)(U^{c_2l}B)
+\]
+have Cesàro mean tending to zero in $L^2$, where $U$ is the action of $S^{mW}$ on functions and $c_1,c_2$ are distinct nonzero integers. Fixed translates have been absorbed in $A,B$. The limit of the mean inner product of $v_{l+h}$ with $v_l$ equals
+\[
+ \int \mathcal P_{\operatorname{Fix}(U^{c_1-c_2})}((U^{c_1h}A)\overline A)
+                  (U^{c_2h}B)\overline B
+\]
+by the mean ergodic theorem. A vector fixed by $S^a$ for $a\ne0$ has finite orbit span. On that span $S$ has an eigenbasis with eigenvalues among the $|a|$th roots of unity. Each eigenspace has dimension one by ergodicity and consists of bounded functions. This proves finite dimensionality of the fixed space. Any eigenvector of a nonzero power also has finite orbit span under $S$. Thus $A$ has no spectral atoms for $U^{c_1}$. For each basis vector $e$, the cross-spectral measure for $A,Ae$ has no atoms by Cauchy--Schwarz for spectral projections. Its Fourier coefficients have Cesàro mean square zero by integrating geometric averages against the product measure off the null diagonal. Thus the displayed limits tend to zero in Cesàro mean absolute value. Hilbert space van der Corput gives the required assertion.
+
+On the rotation the step $(md,md\theta)$ fills the coset $(mb+mWD)\times K$ with Haar measure. This follows from density of the original rotation and surjectivity of multiplication by $mW$ on $K$. Equidistribution follows first for characters, then for continuous functions. Bounded $L^1$ approximation works for measurable profiles because each translated argument has Haar marginal before the bounded residue weight. Partial summation gives the same limit for logarithmic averaging.
+
+The reduced classes have equal logarithmic weight in the inner limit of \eqref{trans}. Their mixture has Haar law on $\{t\in D:(t,W)=1\}$, normalized there. These measures converge weakly to Haar probability on the multiplicative group $D^\times$ of profinite units. Indeed, their reductions modulo every fixed integer are eventually uniform on the units. This limiting measure is singular with respect to additive Haar measure. We pass to the limit only after integrating over $r$. By continuity of $J_m$ the outer limit in the component is $\int_{D^\times} J_m(t)\,\dd t$. Component averages are measurable as limits of actual averages. Let $w$ run through the integers. Take the countable intersection of the full-measure sets for the individual classes, moduli and dilations. Bounded convergence, first in $P$ and then in $w$, and nonnegativity give zero in almost every component. Haar probability on the units has full support there. Intersect these full-measure component sets over all $m\ge1$. In every remaining component, for each $m\ge1$ and fixed $t\in D^\times$,
+\begin{equation}\label{forbid}
+ T(F_{r-mt},F_r,F_{r+mt})=0\quad\text{for almost every }r\in mD .
+\end{equation}
+Here continuity is used on the integrated function $J_m$. Its vanishing on the entire unit group allows us to choose the countably many specific steps below, even though individual units have measure zero. The exceptional residues may depend on the step. No common coordinates on different component groups were used.
+
+\section{A common set on the connected factor}\label{sec:common}
+\begin{prop}\label{supports}
+Suppose a component satisfies \eqref{forbid} for each positive integer $m$ and each unit $t$, with exceptional $r$ allowed to depend on them. If $|\{F_r>0\}|\ge\alpha>0$ for almost every $r$, there are a closed $V\subset K$ and measurable $A_i\subset V$ with $|A_i|=\alpha$ for every $i=\pm2^n$, $n\ge0$, satisfying \eqref{chain}. Section~\ref{geometry} excludes this for any fixed $\alpha>1/6$.
+\end{prop}
+Fix such a component and a Borel representative with values in $[0,1]$. By support we mean the positivity set. On good residues replace each profile by its support indicator multiplied by $\alpha/|\{F_r>0\}|$. Use the constant $\alpha$ on exceptional residues. For fixed $m,t$, translating the null set of exceptional residues still gives null sets on $mD$. Elsewhere the replacement preserves positivity sets. Nonnegativity therefore preserves \eqref{forbid}. Continue to write $F$ for these new profiles. We have $0\le F\le1$ and $\int_K F_r=\alpha$ almost everywhere. A singleton $K$ is impossible by \eqref{forbid}. Its Haar measure is therefore nonatomic.
+
+For each $M\ge1$ and residue $a\bmod M$ put $m_a=(a,M)$, including $m_0=M$. Lift $a/m_a\bmod M/m_a$ to a unit $u_a\in D^\times$ and put $d_a=m_a u_a\equiv a\bmod M$. Such a lift exists by choosing local units prime by prime. Take $Y$ Haar on $D$, independently of $Z$ Haar on $MD$, and set $a=Y\bmod M$, $B=Z+d_a$. Conditional on $a$, both $B$ and $Z$ have densities on $m_a D$. Apply \eqref{forbid} at the two centers with this fixed step to obtain
+\begin{equation}\label{couple}
+ T(F_Z,F_B,F_{2B-Z})+T(F_B,F_Z,F_{2Z-B})=0
+ \quad\text{almost surely}.
+\end{equation}
+
+Let $\epsilon_q$ be the $L^1$ distance of $F$ from its average over the residue cosets of $qD$, keeping the $K$ variable. By martingale convergence $\epsilon_{n!}\to0$. Two residue variables agreeing modulo $q$ with marginal densities bounded by $c,c'$ give expected $L^1(K)$ distance at most $(c+c')\epsilon_q$ between their profiles. Insert their identical residue averages.
+
+For $q\mid M$, the list $B,2B-Z,2Z-B$ agrees modulo $q$ with $Y,2Y,-Y$. Both lists have respective marginal bounds $1,2,1$. In the first list the conditional laws are uniform on cosets $a,2a,-a\bmod M$. Each class $2a\bmod M$ has at most two preimages. In the second list doubling pushes Haar to the normalized law on $2D$. Replacing those three variables in \eqref{couple}, counting $B$ twice and leaving $Z$ unchanged, costs at most $10\epsilon_q$ in expectation. Independence gives
+\[
+ 0\le \E\int_K F_Z(z)\Phi_0(z)\,\dd z\le10\epsilon_q,\qquad
+ \Phi_0(z)=\int_{D\times K} F_x(y)\big(F_{2x}(2y-z)+F_{-x}(2z-y)\big)\,\dd x\,\dd y .
+\]
+Translations are continuous in $L^1(K)$ and doubling preserves Haar. Hence $\Phi_0$ is continuous by bounded convergence. The replacement makes $\Phi_0$ independent of $M$, while the law of $Z$ still depends on $M$. Put $V=\{\Phi_0=0\}$. Then
+\begin{equation}\label{concentrate}
+ \E\int_{K\setminus V} F_Z=o(1)\qquad(n\to\infty,\ n!\mid M)
+\end{equation}
+uniformly in such $M$. For $\eta>0$ the left side is at most $10\epsilon_{n!}/\eta+|\{0<\Phi_0<\eta\}|$. Let $n$ increase before sending $\eta$ to zero. Nonnegativity and the definition of $V$ also give
+\[
+ T(V,F_x,F_{2x})=T(F_x,V,F_{-x})=0\qquad\text{for almost every }x\in D.
+\]
+
+\heading{An infinite chain.}
+The residue $0$ itself need not be typical. For indices $i=\pm 2^n$ with $n\ge0$, take simultaneous weak $L^2(K)$ limits of $F_{i z_j}$. To choose the $z_j$, first take a finite list of indices and $z$ Haar on $N!D$. Each $iz$ is Haar on $|i|N!D$, a positive-measure subgroup. Thus almost surely every profile $F_{iz}$ takes values in $[0,1]$, has integral $\alpha$, and satisfies both vanishings in the preceding display at $x=iz$. Only countably many indices occur. By \eqref{concentrate} the expected sum over any fixed finite list of the masses off $V$ tends to zero. At stage $j$ take $N$ sufficiently large for the first $j$ indices, choose a point with total error below $1/j$ satisfying all required almost sure identities, and extract a diagonal subsequence.
+
+Each limit lies in $[0,1]$, has integral $\alpha$ and vanishes off $V$. The fixed slot $V$ gives two bounded kernels. For $T(V,B,C)$ put $z=y+u$, giving $\one_V(2y-z)$ against $B(y)C(z)$. For $T(A,V,C)$ put $x=y-u$ and then $z=2y-x$. The kernel against $A(x)C(z)$ is $w_2(x+z)$, where $w_2$ is the density of the pushforward under doubling of Haar measure restricted to $V$. The second pushforward is dominated by the pushforward of full Haar measure, which is Haar by surjectivity. This works even with infinite kernel. Both densities are bounded by one. Approximation in $L^2(K^2)$ by finite sums of product functions justifies passage of the two weak limits together. By nonatomicity trim each positive support inside $V$ to a set $A_i$ of measure $\alpha$. Positivity gives
+\begin{equation}\label{chain}
+ T(V,A_i,A_{2i})=T(A_i,V,A_{-i})=0\qquad(i=\pm 2^n,\ n\ge0).
+\end{equation}
+
+
+\section{The sharp obstruction on the connected group}\label{geometry}
+The key is the last doubling level at which any one set occupies more than half of a fiber. On a finite-dimensional torus each such fiber is a coset of a group of order a power of two. This supplies a stronger inequality than connected sumset growth alone.
+
+\begin{theorem}\label{chainth}
+Let $N\ge1$ be an integer. In a compact connected metrizable abelian group $K$ with Haar probability take a measurable set $V$ and measurable $A_i\subset V$, indexed by $i=\pm2^n$ for $0\le n<N$. Assume $T(A_i,V,A_{-i})=0$ for every pair and $T(V,A_i,A_{2i})=0$ whenever $2i$ occurs. Then
+\[
+ \min_i |A_i|\le\frac{N}{6N-2}.
+\]
+Consequently an infinite chain as in \eqref{chain} has $\inf_i |A_i|\le1/6$.
+\end{theorem}
+
+\subsection{Two sumset facts}
+We use Haar probability on each compact group. For nonempty compact $E,F$ in a connected compact abelian group,
+\begin{equation}\label{conn}
+ |E+F|\ge\min(1,|E|+|F|).
+\end{equation}
+For nonempty sets in a finite abelian group of order a power of two, with normalized counting measure,
+\begin{equation}\label{two}
+ |E+F|<1/2\quad\Longrightarrow\quad |E|+|F|\le1/2.
+\end{equation}
+The first is the connected sumset theorem \cite{Mac,Sh,K,TK}. We give a common short proof using Dyson's $e$-transform \cite{Dyson}. For any $t$ with $F_t=F\cap(E-t)$ nonempty set $E_t=E\cup(F+t)$. Then $|E_t|+|F_t|=|E|+|F|$ and $E_t+F_t\subset E+F$. The inclusion uses $t+F_t\subset E$ on the new part.
+
+For \eqref{conn} suppose the original sum has measure $b<1$, but the sum of the two measures is $b+\eta$ for $\eta>0$. At each iteration both measures belong to $[\eta,b]$, since a translate of each set lies in the original sum. The function $t\mapsto|F_t|$ is continuous by translation continuity in $L^1$. Every positive value is at least $\eta$. Its mean is $|E||F|>0$, so connectedness makes it positive everywhere. Choose a value at most the mean, hence at most $b|F|$. Iteration contradicts the lower bound $\eta$.
+
+For \eqref{two}, take an obtainable pair minimizing the nonzero cardinality of the second set. Keep the letters $E,F$. Every translate of $F$ meeting $E$ must lie inside $E$. Thus $E$ is invariant under $F-F$ and is a union of cosets of $J=\langle F-F\rangle$. Also $F$ lies in one coset. Since $|E|\le|E+F|<1/2$, $J$ is proper. Therefore $1/2$ is a multiple of $|J|$. It follows that $|E|+|F|\le|E|+|J|\le1/2$.
+
+\subsection{From almost-everywhere avoidance to a torus}
+Suppose all masses exceed $\eta>N/(6N-2)$. We make each forbidden equation $a+c=2b$ impossible pointwise. For a sequence of symmetric open neighborhoods shrinking to zero, the local averages of the indicator of each set in $\{V\}\cup\{A_i\}$ converge in $L^1$ to that indicator. This follows by averaging the translation error. Take a common subsequence with almost everywhere convergence for this finite list. Apply both cleanups below to every such set $B$, testing against the original sets: retain only points where the local averages of $\one_B$ tend to one, and discard the null set of $b\in B$ for which
+\[
+ \int_K\one_A(z)\one_C(2b-z)\,\dd z>0
+\]
+for any prescribed triple $(A,B,C)$ with center $B$. Finally remove every deleted point of $V$ from every $A_i$, preserving $A_i\subset V$. If retained points satisfied $a+c=2b$, reflection about $b$ would map the neighborhood at $a$ onto that at $c$. Both endpoint sets eventually occupy more than half of their neighborhoods. This contradicts the zero integral at $b$.
+
+Take compact sign subsets of measure still above $\eta$ by inner regularity and replace $V$ by their union, a subset of the retained $V$. For each prescribed triple the compact difference $A+C-2\cdot B$ misses zero, where $2\cdot B=\{2b:b\in B\}$. Characters separate points. Compactness gives finitely many characters whose common kernel misses all these differences. Their joint image is a closed connected subgroup of a finite torus, hence a torus $Q=\T^d$. The compact images avoid all the equations and cannot lose measure, by Haar pushforward. Use the same letters for these images.
+
+Taking all three points equal shows disjointness for opposite signs and for each sign and its successor. Thus $d\ge1$. In addition $A_i+A_{-i}$ misses $2\cdot V$. The latter has measure at least $|V|$ because doubling preserves Haar. By \eqref{conn} and disjointness,
+\[
+ |A_i|+|A_{-i}|+|V|\le1,\qquad |V|\ge|A_i|+|A_{-i}|.
+\]
+Thus $|A_i|+|A_{-i}|\le1/2$, and each sign separately has measure strictly below $1/2$ since the other has positive measure. No equality of the projected masses is needed.
+
+\subsection{The last majority}
+Write $f_B^r(x)$ for the fraction of $\{z:2^rz=x\}$ lying in $B\subset Q$, for each $r\ge0$. Its integral is $|B|$. The next level averages the present one over preimages of doubling. For compact sets these functions are upper semicontinuous by local inverse branches. Their positive supports and strict upper level sets are compact because they take finitely many values.
+
+For each avoided equation with slots $(A,B,C)$ consider
+\begin{equation}\label{fiberthree}
+ f_A^r(x),\qquad f_C^r(y),\qquad f_B^{r+1}(x+y).
+\end{equation}
+Assume all three fractions are positive. Under this hypothesis any two sum to at most one, and if one exceeds $1/2$, the other two sum to at most $1/2$.
+
+Indeed the endpoints lie in cosets of $H=\ker(2^r:Q\to Q)$. The doubles of the selected centers lie in the sum coset. Their fraction there is at least the third number of \eqref{fiberthree}, since the map onto that coset has constant multiplicity. Translating the three sets to $H$ gives nonempty subsets $E,F,G$ with $(E+F)\cap G=\varnothing$. Fixing a point in any one set proves the first assertion. If $|G|>1/2$, apply \eqref{two} to $E+F$. If $|E|>1/2$ use $G-F$, and if $|F|>1/2$ use $G-E$. This counts images of selected centers from below. Several centers may have the same double. If the target coset has $h$ elements and the map has multiplicity $d$, then $dh\theta$ selected centers give at least $h\theta$ distinct images. Both exclusion bounds are monotone in this fraction.
+
+Take the last level $r$ where some sign takes a value above $1/2$. Level zero qualifies. For each compact sign there is a continuous majorant of its indicator with integral less than $1/2$. Its averages on translates of the dyadic grids converge uniformly to its integral by uniform continuity. This proves finiteness for the fixed list.
+
+Write $w=f_V^{r+1}$ and $\Phi(u)=\int_Q\min(2u,1)$. We claim
+\begin{equation}\label{masssharp}
+                         \Phi(w)\le1-2\eta .
+\end{equation}
+At level $r$ choose a sign with nonempty majority set of greatest measure. A nonempty set of measure zero also qualifies. Denote its fraction by $f$ and the opposite fraction by $g$. Write $M_f=\{f>1/2\}$ and $m_f=|M_f|$, likewise for $g$. For $0<t<1$ the sum $M_f+\{g>t/2\}$ misses $\{w>(1-t)/2\}$ by \eqref{fiberthree}. Indeed, the last two fractions would sum to more than $1/2$ in the presence of a strict majority. When the latter two sets are nonempty, \eqref{conn} gives
+\begin{equation}\label{sumsharp}
+ m_f+|\{g>t/2\}|+|\{w>(1-t)/2\}|\le1 .
+\end{equation}
+Indeed a compact sumset missing even one point has measure below one. If $M_g$ is empty, drop $m_f$. The weaker inequality now holds even with an empty level, since the remaining level has measure at most one. Integrate it in $t$ and use $\Phi(g)=2\int g>2\eta$.
+
+Otherwise $M_f+M_g$ misses $\{w>0\}$, so $m_f+m_g+|\{w>0\}|\le1$. Also $|\{g>0\}|\le|\{w>0\}|$ because $2\cdot\{g>0\}\subset\{w>0\}$ and doubling preserves Haar. For an empty $w$-level we have $m_f+|\{g>t/2\}|\le m_f+|\{w>0\}|\le1$, as required for \eqref{sumsharp}. This includes $m_g=0$ with $M_g$ nonempty. The $g$-level always survives since it contains $M_g$. Integration proves \eqref{masssharp} since
+\[
+ 2\int g-\Phi(g)=\int(2g-1)_+\le m_g\le m_f .
+\]
+
+\subsection{Cancellation along the chain}
+At any level write $x_i$ for the sign fractions and $v$ for the union fraction. Put $q_n=x_i+x_{-i}$ when $|i|=2^n$. Always $q_n\le v$. For $n<N-1$ we claim
+\begin{equation}\label{overlap}
+ x_i x_{-i}>0\quad\Longrightarrow\quad q_n+q_{n+1}\le1 .
+\end{equation}
+This is vacuous at level zero. Suppose both signs occur over $z$ at the next level. For every $b$ with $2b=z$ apply \eqref{fiberthree} to $(V,A_i,A_{2i})$ and $(V,A_{-i},A_{-2i})$ at $x=y=b$. Both center fractions at $z$ are positive. Thus at the lower level we have $v(b)+x_{2i}(b)\le1$ and $v(b)+x_{-2i}(b)\le1$. An empty endpoint also gives its bound. If both current signs occur at $b$, use induction. If $x_{-i}=0$, use $x_i+x_{2i}\le v$ by disjointness, and $v+x_{-2i}\le1$. Interchange the signs for $x_i=0$. Average over the preimages to prove \eqref{overlap}.
+
+At level $r+1$ we have $v=w$ and $x_i\le1/2$ for all $i$. Set $p=\min(2w,1)$. A positive $2q_n-p$ requires $q_n>1/2$, hence both signs occur and $p=1$. Its sum with the following term is nonpositive by \eqref{overlap}. These pairings are disjoint. Only a positive last term can escape. Its value is at most $q_{N-1}$. In detail, put $a_n=2q_n-p$. If $a_n>0$ with $n<N-1$, then $a_{n+1}\le-a_n<0$, so each such term is cancelled by its own successor. Hence $\sum_{n<N}a_n\le(a_{N-1})_+\le q_{N-1}$, since $a_{N-1}>0$ forces $p=1$. This is the pointwise bound $2\sum_{n<N-1}q_n+q_{N-1}\le Np$ on $Q$. Consequently
+\[
+ (4N-2)\eta
+ <2\sum_{n<N-1}\int q_n+\int q_{N-1}
+ \le N\Phi(w)\le N(1-2\eta).
+\]
+This contradicts $(6N-2)\eta>N$ and proves Theorem~\ref{chainth}.\hfill$\square$
+
+\heading{Proof of Theorem~\ref{stableth}, positive direction.}
+For fixed $H,q,a$, the error inside \eqref{short} passes to $\mu$ as a continuous cylinder test. The partial summation bound shows its limiting $L^1(\mu)$ norm tends to zero as $H\to\infty$. Given the invariant field $\cI$, every term has the same conditional expectation as $X\one_{R\equiv a\bmod q}$. Hence this expectation is $\delta/q$. Since residues are uniform in each component, increasing $q$ through factorials gives $\E(X\mid\cI,R)=\delta$. The fiber integrals of $\mathcal P X$ equal $\delta$ almost everywhere. Its values are at most one, so the fiber supports have mass at least $\delta>1/6$. Section~\ref{sec:common} and Theorem~\ref{chainth} give a contradiction.
+
+
+
+\newpage
+\section{Sharpness for stable sets}\label{endpoint}
+The threshold $1/6$ in Theorem~\ref{stableth} is sharp. We give an explicit construction, adapted from the slowly varying phases of McNamara \cite{McN}. It gives a stronger obstruction than the abstract chain alone.
+
+\heading{Two arcs.}
+On $\T$ take the open arcs $I_+,I_-$ of length $1/6$ centered at $0,1/3$. There is no three-term progression with its three entries in a mixed choice of these arcs. Indeed, the sum of the endpoint centers is at circle distance $1/3$ from twice the middle center. The three errors have weighted sum of absolute values strictly below $4/12$. The same obstruction holds up to null sets for closed arcs. Alternating the arcs on one chain and using the opposite choice on the other gives \eqref{chain} with $V=I_+\cup I_-$, attaining $1/6$.
+
+\heading{Construction.}
+Write $\sigma(n)\in\{1,-1\}$ for the residue of $n/3^{v_3(n)}$ modulo three. This function is completely multiplicative. Put $N_j=\exp(j^2)$. Choose $T_j,U_j,W_j$ in the respective intervals $[N_j^a,2N_j^a]$ for $a=3/2,1/4,1/8$ so that for each fixed positive integer $m$,
+\[
+ (T_j\log m,U_j\log m,W_j\log m)
+ \longrightarrow(0,(1-\sigma(m))/4,0)\pmod1 .
+\]
+For a finite list of primes their logarithms are rationally independent by unique factorization. Thus the real flow with these frequencies is dense in the torus by the character criterion. For each target box a bounded interval of times suffices from any starting point, by compactness and a finite subcover of translates of the box. Apply this separately to the three frequency intervals. For definiteness, in each interval take the largest $k\le j$, $k\ge1$, for which all targets on the first $k$ primes can be met within closed circle distance $1/k$, and take the least such time. The feasible set is compact and $k=1$ always works. The preceding argument shows that $k\to\infty$ in each interval. Addition of the prescribed values for prime factors gives the displayed limits.
+
+For $N_j\le n<N_{j+1}$ put $i=j+1$ if $\{W_j\log n\}<\sqrt{\log n}-j$, and $i=j$ otherwise. Select $n$ when
+\[
+ T_i\log n\bmod1\ \in I_{\sigma(n)\operatorname{sgn}\cos(2\pi U_i\log n)} .
+\]
+Choose either sign at a zero of the cosine and ignore finitely many initial values.
+
+\heading{Distribution.}
+On dyadic slices $[Y,2Y]$ intersected with a block, both $N_j,N_{j+1}=Y^{1+o(1)}$. For either candidate $i$, the vector
+\[
+ (W_j\log n,\ U_i\log n,\ T_i\log n,\ T_i/n)
+\]
+has discrepancy $o(Y)$ modulo one on every fixed progression, uniformly over subintervals of the slice. Here discrepancy means the absolute count error from Haar probability times the number of progression terms.
+
+Indeed for any fixed nonzero integral Fourier mode involving $T_i\log n$ the second derivative has magnitude comparable to $T_i/Y^2$. All other contributions are smaller by a factor tending to zero. Conjugate the exponential sum if necessary to make the second derivative positive. The second derivative estimate \cite[II]{VdC} gives $O(\sqrt{T_i}+Y/\sqrt{T_i})=o(Y)$. Otherwise the derivative has a unique dominant term of size comparable to $T_i/Y^2$, $U_i/Y$ or $W_j/Y$, in decreasing order. The same term dominates after another differentiation, so the derivative is eventually monotone. Its magnitude tends to zero and its product with $Y$ tends to infinity. Consequently the distance of the derivative to the nearest integer equals its absolute value throughout the slice. Apply the first derivative estimate \cite[I]{VdC}. A fixed progression changes the derivative bounds by fixed factors. Both estimates allow every subinterval with the same upper bound. For a fixed grid, bound the indicator of each grid box above and below by continuous functions with arbitrarily small integral gap and then approximate uniformly by trigonometric polynomials. The finitely many discrepancies divided by $Y$ tend to zero uniformly over the subintervals. Enclosing an arbitrary box between grid unions costs $O(1/l)$ after normalization on the mesh $1/l$. Send $l$ to infinity last. This proves the assertion even for moving box endpoints. The switch threshold varies by $o(1)$ on the slice, so it may be frozen there. Errors sum to $o(X)$ on prefixes by first discarding $n<\epsilon X$ and then taking $\epsilon$ small.
+
+For fixed shifts $b$, the switch and cosine sign agree with those at $n$ outside sets of density zero. Block boundaries cost only $O_b(\sqrt{\log X})$ integers up to $X$, and the two slow phases change by $o(1)$ elsewhere. Also
+\[
+ T_i\log(n+b)=T_i\log n+bT_i/n+o(1).
+\]
+Reading $h$ ternary digits determines $\sigma(n+b)$ except on one residue class modulo $3^h$. For fixed $h$ condition on all required residues and use the distribution just proved. For each candidate, the first two coordinates determine its selection and cosine sign. The last two give a uniform intercept and slope independent of them. For two distinct shifts, the two phases are independent Haar because the associated integer matrix has nonzero determinant and maps $\T^2$ onto itself. The probabilities do not depend on the arc choices. Sum over the two candidate indices, then let $h\to\infty$. For shifts $b_1\ne b_2$ the last two coordinates $(t,v)$ go to $(t+b_1v,t+b_2v)$. This torus map preserves Haar probability even if $|b_2-b_1|>1$. Its arc preimages have null boundaries, so the grid approximation for boxes applies. For the two alternatives of the switch we add separate probabilities. No independence of the two candidate frequencies is used.
+
+Thus on each fixed progression the mean is $1/6$ and any two distinct shifts have limiting product mean $1/36$. Condition on $n\bmod q$ and expand the square of the discrepancy in \eqref{short}. For fixed $H$ the centered off-diagonal terms vanish in the limit. The diagonal terms cost $O(1/H)$, and the count of selected shifts differs from $H/q$ by at most one. Cauchy--Schwarz gives \eqref{short}.
+
+\heading{Stability and deletion.}
+For fixed $m$, if $n$ and $mn$ belong to the same block, their switch phases differ by $o(1)$ modulo one. Their thresholds also differ by $o(1)$. The choices agree outside a set of density zero by the distribution estimate. For large $n$ at most one boundary can intervene. In that case the old threshold tends uniformly to one and the new one to zero. Both choices use $j+1$ apart from negligible errors, since a switch failure requires the old or new switch phase to approach $0$ modulo one. The distribution estimate controls this event in each block and the preimage of a density-zero set under fixed multiplication has density zero. In either case, after ignoring these errors, the common index $i$ gives $U_i\log(mn)-U_i\log n=(1-\sigma(m))/4+o(1)$ modulo one. Away from vanishing neighborhoods of the cosine zeros, the cosine sign gains the factor $\sigma(m)$, cancelling the change of ternary sign. The tested phase changes by $o(1)$ modulo one. The boundary errors again have density zero, proving stability.
+
+Consider three successive integers outside the switch and cosine exceptions. The two nonzero classes modulo three force opposite signs after the common cosine choice. The progression approximation therefore requires a mixed choice of arcs. If all three phases stayed at least $\rho>0$ from their arc boundaries, the weighted error would be at most $1/3-4\rho$, impossible for sufficiently large $n$ since the second difference is $o(1)$ modulo one. For either candidate index the proportion within $\rho$ of any of the finitely many boundaries is $O(\rho)+o(1)$ by the distribution estimate. Send $\rho$ to zero. Call the preliminary set $A_0$. Delete $D_0=\{m\ge1:m,m+1,m+2\in A_0\}$ from $A_0$. This removes every triple, including any starting at one. The deleted set and its fixed shifts and fixed-dilation preimages have density zero. Hence stability, density and \eqref{short} persist. This proves the endpoint assertion.
+
+
+
+\newpage
+\section{The sharp threshold under weak stability}\label{weak}
+Tao and Teräväinen \cite[Definition 1.6]{TT} call $A$ \emph{weakly stable} if there are sets $B_x\subset\N$, common to all primes, such that for each fixed prime $p$,
+\[
+ \lim_{x\to\infty}\frac1x\sum_{\substack{n\le x\\p\nmid n}}
+             |\one_A(n)-\one_{B_x}(pn)|=0 .
+\]
+Normalizing by the number of eligible $n$ gives the same condition. This weaker assumption changes the sharp density. We now prove Theorem~\ref{weakth}.
+
+\begin{proof}[Proof of Theorem~\ref{weakth}]
+Suppose the lower density vanishes. We prove directly the version of \cite[Theorem 2.2, (2.2)--(2.3)]{TT} needed here, retaining the actual residue coordinate $R$. For one set and the three prescribed shifts we obtain a measure-preserving system with a bit $X$ satisfying
+\[
+ \lim_{P\to\infty}\E^{\log}_{p\le P}\int X X_{pd} X_{2pd}\,\dd\mu=0,\qquad
+ \lim_{H\to\infty}\left\|H^{-1}\sum_{j=1}^H X_{qj}-\delta\right\|_1=0
+               \quad(q\ge1).
+\]
+Here $p$ ranges over primes. The second assertion gives mean $\delta$ conditioned on the invariant field and residue. Average against any bounded test fixed by the $q$th power and then let $q$ increase through factorials.
+
+\heading{Checking the correspondence.}
+The following direct proof works for any finite list $h_1,\ldots,h_k$ of offsets with lower occurrence density zero. Here $k$ and all the offsets are fixed before taking any limits. Take the prefixes and windows of Section~\ref{sec:limit}, with $b_i$ now the proportion of occurrences of this list. Decrease $\omega_i$, still tending to infinity, so the weak stability error on the prefix times $\omega_i$ tends to zero for every fixed prime. This follows by diagonalization over finite lists of primes. Retain the word of $\one_{B_{x_i}}$ and the actual residue $R$ in the stationary limit. Write $X$ for its origin bit. For instance, let $e_i(p)$ be the weak stability error at $x=x_i$. Choose $\lambda_i\to\infty$ so slowly that $\max_{p\le\lambda_i}e_i(p)\le\lambda_i^{-2}$, and cap $\omega_i$ by $\lambda_i$. This preserves $\omega_ib_i\to0$.
+
+The harmonic error in replacing $\one_{B_{x_i}}(pt)$ by $\one_A(t)$ is at most $1/p+o(1)$ for each fixed prime $p$. Multiples of $p$ account for $1/p$. For $p\nmid t$ use $1/t\le p\omega_i/x_i$ on $I_i/p$. This gives $\sum_{t\in I_i/p,\,p\nmid t}|\one_A(t)-\one_{B_{x_i}}(pt)|/t\le(p\omega_i/x_i)\sum_{n\le x_i,\,p\nmid n}|\one_A(n)-\one_{B_{x_i}}(pn)|=o(1)$. A fixed translation and replacing the window by its $1/p$ multiple both cost $o(1)$ in total variation. Hence substitution of $n=pt$ gives
+\[
+ p\int\one_{p\mid R}\prod_{j=1}^k X_{ph_j}\,\dd\mu\le k/p .
+\]
+With $D_0=\max(1,\max_j|h_j|)$, use the word on $[1-D_0L,(1+D_0)L]$ in Lemma~\ref{ent}. Its length again doubles at each stage. The same proof bounds the sum over $p$ of
+\[
+ \frac1p\left|\int(p\one_{p\mid R}-1)\prod_j X_{ph_j}\,\dd\mu\right|^2.
+\]
+Cauchy--Schwarz gives the first conclusion for this list.
+
+For a test $|\psi|\le1$ fixed by $S^q$, the product $\psi\one_{p\mid R}$ is fixed by $S^{pq}$. Therefore
+\[
+ \left|\int \psi\,p\one_{p\mid R}(X-\delta)\,\dd\mu\right|
+ \le\int p\one_{p\mid R}\left|H^{-1}\sum_{j=1}^H X_{pqj}-\delta\right|\dd\mu .
+\]
+Only the right side needs to pass from the limiting system back to the integers. It is a continuous cylinder test for fixed $p,q,H$, even if $\psi$ has no continuous representative. Again substitute $n=pt$ on the right. Replacing the shifted bits by $\one_A(t+qj)$ costs at most $1/p$ in the limit for fixed $H$. For each $t$,
+\[
+ \frac1H\sum_{j=1}^H\one_A(t+qj)-\delta=q\left(\frac1{qH}\sum_{j=1}^{qH}\one_A(t+j)\one_{t+j\equiv t\bmod q}-\frac\delta q\right).
+\]
+Bound its absolute value by $q$ times the sum of the discrepancies over the $q$ fixed classes. By Section~\ref{sec:limit} this contribution vanishes as $H\to\infty$. This bounds the left side of the preceding inequality by $1/p$ for each fixed $p$, uniformly in the test $\psi$ with $|\psi|\le1$ fixed by $S^q$. Now $D_P^{-1}\sum_{p\le P}\one_{p\mid R}$, where $D_P=\sum_{p\le P}1/p$, has mean one and variance at most $1/D_P$ by independence of residues. Average the inequality with weights $1/(pD_P)$ and send $P\to\infty$. The averaged error is at most $D_P^{-1}\sum_{p\le P}p^{-2}$, and the variance bound permits removal of the averaged weight in $L^1$. This gives $\int \psi(X-\delta)\,\dd\mu=0$. The mean ergodic theorem yields the second conclusion. We needed the same $B_{x_i}$ for all primes.
+
+\heading{The rotation.}
+Apply \cite[Proposition 2.6]{TT} to the $d$th power of the shift. The projection and averaging proof in Section~\ref{sec:rot} uses only three slots here. There is no divisibility weight. After translating to the middle slot we obtain, in almost every component,
+\[
+     T(F_{r-du},F_r,F_{r+du})=0
+\]
+for almost every $(r,u)$ with respect to Haar on $\D$ times Haar probability on $\D^\times$. Indeed the argument leading to \eqref{forbid} gives the integral over this product as zero, and the integrand is nonnegative. For almost every $r$ the profile $F_r$ has mean $\delta$. We use no scaling formula for the weakly stable word.
+
+\heading{Reduction to a single torus.}
+Fix such a component. Put $B_r=\{y:F_r(y)>0\}$, so $|B_r|\ge\delta$ almost everywhere. The same zero holds for the indicators. Fix $1/4<a<\min(\delta,1/2)$. Adjoin a free circle to $K$ if necessary, with all functions constant in that coordinate. Choose a quotient $\pi:K\to Q$ onto a finite-dimensional torus of positive dimension, and let $b_r$ denote the conditional expectation of $\one_{B_r}$ on that quotient. Integrating $\one_{B_r}$ over $\ker\pi$-cosets gives a jointly Borel representative of $b_r$ on $\D\times Q$. This holds first for continuous functions, then for bounded Borel functions by the monotone class theorem. For any prescribed $\varepsilon>0$ we can ensure
+\[
+ \left|\{z\in Q:b_r(z)>2/3\}\right|\ge a
+              \quad\text{outside a set }E\subset\D,\quad |E|\le\varepsilon.
+\]
+Indeed use an increasing sequence of finite character lists exhausting the countable dual. Their images are tori by connectedness. Martingale convergence gives approximation in $L^1(\D\times K)$ with the residue variable retained. A bad slice contributes at least $(\delta-a)/3$ to the slice error. On a good slice write $S_r$ for this superlevel set and $f(r,t)=|S_r\cap\{z_1\le t\}|$, using $0\le z_1<1$. Cut $S_r$ at $\inf\{t:f(r,t)\ge a\}$ to obtain $A_r$ of mass $a$. This cutoff is measurable since $f$ is measurable in $r$ and continuous nondecreasing in $t$. On bad slices set $A_r=\varnothing$.
+
+Then $T(A_{r-du},A_r,A_{r+du})=0$ almost everywhere on the residue product, now on $Q$. In fact, condition a random progression on $K$ on the images of its center and step. Given these images the individual slots are uniform on their respective fibers. The center and step use independent Haar translates of the kernel, and the endpoint maps use coefficients $\pm1$ on the step. If all three images are in the chosen sets, the three original events have conditional probabilities strictly above $2/3$ each. Their intersection has positive conditional probability. This proves the asserted transfer without any small-error accumulation.
+
+\heading{Propagation on the torus.}
+Let $f_{r,j}(z)$ be the fraction of the fiber of $2^j$ above $z$ lying in $A_r$, and put
+\[
+ U_j=E\cup\{r:|\{f_{r,j}>0\}|>1/2\}.
+\]
+We have $U_0=E$ up to null sets. On each good slice $f_{r,j}\to a$ in $L^2(Q)$. Indeed the squared error is the sum of squared Fourier coefficients of $\one_{A_r}$ at nonzero frequencies in $2^j\widehat Q$, by the pushforward formula. These sums tend to zero by Parseval. Thus $|U_j|\to1$.
+
+Intersect over the countable levels $j$. For fixed $u$ the residue $r$ is Haar, so null exceptional slices stay null after the shifts. For almost every $(r,u)$, if $r\notin E$ and both $r\pm du$ lie outside $U_j$, then $r\notin U_{j+1}$. To prove this let
+\[
+ f=f_{r-du,j},\qquad g=f_{r+du,j},\qquad h=f_{r,j+1}.
+\]
+For independent Haar first endpoint $x$ and center $y$ the other endpoint is $2y-x$. Condition on $v=2^j x$, $w=2^{j+1}y$. For each fixed lift $y$, the map $x\mapsto2y-x$ bijects the corresponding endpoint fibers. Therefore
+\[
+             0\ge\int_{Q^2}h(w)(f(v)+g(w-v)-1)_+\,\dd v\,\dd w .
+\]
+There exists $0<t<1$ with
+\[
+   |\{f>t\}|+|\{g>1-t\}|>1/2
+\]
+since the integral of the left side in $t$ is $2a$. Each set has measure at most $1/2$, so both have positive measure. The convolution of their indicators is positive on a set of measure greater than $1/2$. Indeed it is positive at the sum of any two density points, by intersecting the two translated sets in a small ball. Take compact subsets of the density points with total measure greater than $1/2$ and apply \eqref{conn}. On this positive convolution set the inner integral against $v$ is positive. Hence $h$ vanishes almost everywhere there. This proves the implication.
+
+\heading{A compact averaging operator.}
+For functions on $\D$ set
+\[
+              P_d f(r)=\int_{\D^\times} f(r+du)\,\dd u .
+\]
+Then $\|P_d\one_U\|_2^2=o(|U|)$ uniformly as $|U|\downarrow0$. A character whose $d$th power has order $b$ has multiplier of absolute value at most $1/\varphi(b)$. Indeed Haar units reduce uniformly modulo $b$. At a prime power the normalized primitive character sum over units is zero for powers above one and $-1/(p-1)$ at a prime. Multiply by the Chinese remainder theorem. As $b$ increases, $\varphi(b)\ge\sqrt{b/2}$ by prime powers. There are only finitely many characters with $b$ bounded, since the original orders divide $db$. Thus the high frequencies contribute at most an arbitrarily small multiple of $|U|$ by Parseval. Each remaining coefficient contributes at most $|U|^2$.
+
+The implication just proved gives $2P_d\one_{U_j}\ge1$ almost everywhere on $U_{j+1}\setminus E$ by symmetry of the units. Consequently
+\[
+             |U_{j+1}|\le\varepsilon+4\|P_d\one_{U_j}\|_2^2 .
+\]
+Choose $\varepsilon<1/4$ so small that the second term is at most $|U_j|/2$ whenever $|U_j|\le2\varepsilon$. This choice precedes the torus approximation. Induction gives $|U_j|\le2\varepsilon$ for all $j$, a contradiction.
+
+\heading{The endpoint at one quarter.}
+The parity shift by a quarter also appears in \cite[Remark 2.5]{TT} for three different inputs. Here we need a single set satisfying weak stability. Use the blocks $N_j$ and the switch $i$ of Section~\ref{endpoint}, with $W_j\log m\to0$ modulo one for every fixed integer $m$. Omit the cosine phase. Choose $T_j$ in the same range as before, now satisfying
+\[
+           T_j\log 2\to1/4,\qquad T_j\log p\to0\quad(p\text{ an odd prime})
+                       \qquad\bmod 1 .
+\]
+The finite character argument in Section~\ref{endpoint} applies to these prescribed targets. Take the preliminary set
+\[
+   A_0=\{n:\|T_i\log n-\one_{2\mid n}/4\|_{\R/\Z}<1/8\},
+\]
+where the norm is distance to the nearest integer. The distribution proof there uses only the sizes of the frequencies and dominance for each fixed Fourier mode. It applies to $(W_j\log n,T_i\log n,T_i/n)$ by setting the omitted coefficient to zero. On each fixed progression, after refining it by parity, the mean is $1/4$ and the limiting pair moment at distinct shifts is $1/16$. The same diagonal variance bound gives \eqref{short}.
+
+For an odd prime both the parity term and the tested phase stay unchanged up to $o(1)$ modulo one on multiplying by $p$, apart from the null switch exceptions. For $p=2$ only odd $n$ are tested. Both terms then gain $1/4$ modulo one up to $o(1)$. The endpoint errors have density zero. This proves weak stability with $B_x=A_0$.
+
+In each consecutive triple the endpoint arc centers agree and the middle center differs from them by $1/4$ modulo one. The resulting second difference has circle distance $1/2$ from zero. Three strict arc errors have combined absolute value below $4/8=1/2$. The actual phases have second difference $o(1)$ off the null switch exceptions, by Section~\ref{endpoint}. Thus any such triple must approach an arc boundary, a density-zero event. Delete precisely the first elements of all actual triples as in Section~\ref{endpoint}. The resulting set $A$ retains the asserted local density and weak stability with $B_x=A$ and contains no consecutive triple. For each prescribed odd gap $d$ the same parity argument works with that gap and the corresponding deletion; the resulting set depends on $d$. For even $d$ the three parity centers agree, so this construction gives no obstruction, and we make no sharpness assertion for even gaps. The example fails ordinary stability. On even $n$, doubling adds $1/4+o(1)$ to the tested phase while the target arc stays fixed. The two arcs have disjoint interiors, so the mismatch has relative density $1/2$ among even inputs.
+\end{proof}
+
+
+
+\newpage
+\section{Three prescribed shifts}\label{arbitrary}
+The argument also permits unequal gaps. Its key finite group can still be taken to have order a power of two. We prove Theorem~\ref{anythree} and the shift clause of Theorem~\ref{primeth}. For the latter, take $\gamma=233/250$ and $A=\{m:P^+(m)>m^\gamma\}$. Positive lower density for $233/250$ gives the same for $9/10$ by inclusion. The endpoint obstructions in Sections~\ref{endpoint} and~\ref{weak} concern consecutive positions, and in Section~\ref{weak} also each odd common difference. They show sharpness for a bound uniform over patterns. We make no assertion that each individual pattern has the same critical density.
+
+\begin{proof}[Proof of Theorem~\ref{anythree} and the shift clause of Theorem~\ref{primeth}]
+Translate and divide the shifts by the greatest common divisor $d$ of their differences. Of the three resulting integers exactly one has parity different from the other two. Translate that one to zero. Thus the original pattern, up to translation and permutation, is $(-db,0,da)$, where $a,b$ are signed odd integers, $(a,b)=1$ and $c=a+b\ne0$. Write $c=\ell e$ with $\ell\ge2$ a power of two and $e$ odd, possibly negative. Use
+\[
+ T_{a,b}(F,G,H)=\int_{K^2} F(y-bu)G(y)H(y+au)\,\dd y\,\dd u.
+\]
+Its three arguments $x,y,z$ satisfy $ax+bz=cy$. Conversely every solution has this form. Indeed $a(y-x)=b(z-y)$, so if $ra+sb=1$, take $u=r(z-y)+s(y-x)$. These formulas hold on any abelian group.
+
+\heading{Stable inputs and the arithmetic set.}
+First we may take $d=1$. A positive lower proportion for the normalized pattern gives at least $1/d$ times that proportion by restricting the translated centers to multiples of $d$ and using \eqref{stable} at the three sites. A fixed translation does not affect lower density.
+
+In Sections~\ref{sec:limit}--\ref{sec:rot} use the offsets $(-b,0,a)$ in $C,C_m$, so $C(v)$ tests $X_{-bv}X X_{av}$. The substitution at a multiple of $m$ uses stability at exactly these three arguments. For the entropy proof take the word from $1-D_0L$ through $(1+D_0)L$, with $D_0=\max(|a|,|b|)$. It has the same splitting property and includes the translated triple at each $1\le t\le L$ for every prime in the band. In the prime-step formula translate the three integer slopes into the positive integers and put ones at the missing slots. The factor $m\one_{m\mid R}$ stays at the slot of original slope zero, since the translation is by a multiple of $m$. After the constant slots are removed there are just three distinct slopes, so the same projection proof applies. The fixed-step conclusion is
+\[
+   T_{a,b}(F_{r-bv},F_r,F_{r+av})=0
+       \quad\text{for almost every }r\in mD,\qquad v=mt,\quad t\in D^\times .
+\]
+All component and residue estimates of support are one-site estimates in this same stationary law. For the stable set use the last paragraph of Section~\ref{geometry}. For the arithmetic set use Sections~\ref{sec:prime} and~\ref{sec:square}: with the four-term square of Section~\ref{sec:square} at $\gamma=233/250$, the support bound \eqref{bound} gives support masses at least $a_H/q>1/6$ in almost every component and residue. None of these estimates needs the spacing in the failed triple. The rest of the proof uses the arithmetic input only through this fixed $\alpha$. Thus in either case there is a fixed $\alpha>1/6$ below the essential lower bound for the support masses. Normalize the profiles to mass $\alpha$ as in Section~\ref{sec:common}.
+
+Use the same $Y,Z,d_j$ as in the coupling of Section~\ref{sec:common}, with $j=Y\bmod M$ and $v=d_j$. Take the two triples with residues
+\[
+             (Z,Z+bv,Z+cv),\qquad (Z+bv,Z,Z-av).
+\]
+They have steps $v,-v$. In the connected integral for the first triple take the first argument equal to $z$ and the step equal to $u$. For the second take the middle argument equal to $z$ and the step equal to $-u$. These changes of variables preserve Haar measure. Both centers have densities on $(j,M)D$ given $j$. For $s=b,c,-a$, the variable $Z+sv$ is uniform on the indicated residue class $sj\bmod M$ given $j$. Its marginal density is at most $|s|$, as is that of $sY$. Replace it by $sY$ at expected $L^1$ cost at most $2|s|\epsilon_q$ when $q\mid M$. Use $b$ twice in this bound. Since $Y$ and $Z$ are independent, the new continuous nonnegative function in \eqref{concentrate} is
+\[
+ \Phi_0(z)=\int_{D\times K} F_{bx}(z+bu)
+                 \big(F_{cx}(z+cu)+F_{-ax}(z-au)\big)\,\dd x\,\dd u .
+\]
+Continuity follows by $L^1$ translation and Haar preservation of each nonzero multiplier on $K$. With $V=\{\Phi_0=0\}$ the argument of \eqref{concentrate} applies, and
+\[
+         T_{a,b}(V,F_{bx},F_{cx})=T_{a,b}(F_{bx},V,F_{-ax})=0
+                  \quad\text{for almost every }x.
+\]
+
+Fix $N$ with $N/(6N-2)<\alpha$. For $0\le n<N$ put
+\[
+ i_n=b^{N-n}c^n,\qquad j_n=-a b^{N-1-n}c^n .
+\]
+They are nonzero integers, $j_n=-a i_n/b$, and both sequences have common ratio $c/b$. The two indices at a level are distinct since $a+b\ne0$, and indices at different levels have different $2$-adic valuations $n\,v_2(c)$. Choose the weak limits from Section~\ref{sec:common} for these finitely many indices. Indeed each multiplier appearing in $x=(i_n/b)z$ or $(j_n/b)z$ for a required transition is a nonzero integer. Use $x=(i_n/b)z$ for the pair and for the $i$ transition, and $x=(j_n/b)z$ for the $j$ transition when $n<N-1$. No division in $D$ occurs. For the last pair only $x=(i_{N-1}/b)z$ is needed. Take $z$ Haar on $k!D$ and let $k\to\infty$, as in Section~\ref{sec:common}. Then every required identity holds almost surely. Each profile has residue Haar on $|i|k!D$, so \eqref{concentrate} applies to it. For any two varying slots the map from $(y,u)$ to their arguments sends Haar to product Haar by surjectivity of their nonzero slope difference. Inserting the indicator of $V$ in the fixed slot gives a pushforward measure dominated by this product Haar measure. Its density is the required kernel bounded by one. The weak limits pass in pairs as in Section~\ref{sec:common}. Taking positive supports gives sets $A_n,B_n\subset V$ of measure at least $\alpha$ with
+\begin{align}
+ T_{a,b}(A_n,V,B_n)&=0 \quad (n<N),\label{newpair}\\
+ T_{a,b}(V,A_n,A_{n+1})=T_{a,b}(V,B_n,B_{n+1})&=0 \quad(n<N-1).\label{newtrans}
+\end{align}
+
+\heading{Reduction to pointwise avoidance.}
+Fix $N/(6N-2)<\eta<\alpha$. As in Section~\ref{weak} take a common finite torus quotient and replace each set by the strict $2/3$ superlevel of its conditional expectation there. Take the quotient fine enough that all sign measures exceed $\eta$. As in Section~\ref{weak} one may first adjoin a free circle and retain it in the quotient. Integrating over kernel cosets gives nested representatives for inclusions in $V$. This average is independent of the lift by Haar invariance. It is Borel on the quotient, first for continuous functions and then for bounded Borel functions by the monotone class theorem. Conditioning on the two images of $y,u$ gives uniform fibers at all three slots, since the coefficient of $y$ is one. Consequently every vanishing persists. In the torus keep only Lebesgue density points belonging to the set. This preserves inclusions by monotonicity. We use only this finite family of inclusions and take the quotient after passage to the weak limits. Then no compatible triple remains. Indeed around any solution $(y,u)$ perturb both variables independently in balls of radius $\rho$. Each slot lies within distance $(1+D_0)\rho$ of its original value. Conditional on the step perturbation it is uniform on a translate of the ball of radius $\rho$, so its density is at most $1/|B(0,\rho)|$. The two balls have a fixed volume ratio. By density one, the probability that a given slot leaves its set is $o(1)$ as $\rho\to0$. A union bound over the three slots would give a positive integral. Take compact sign subsets of mass above $\eta$ and use their union as $V$.
+
+Equal-point solutions give disjointness of each pair and of each sign and its successor. The sets $a\cdot A_n+b\cdot B_n$ and $c\cdot V$ miss each other. Every nonzero integer multiple of a compact set has at least its measure by Haar preservation, for either sign. By \eqref{conn}, $|A_n|+|B_n|+|V|\le1$, so each sign has measure less than $1/2$.
+
+\heading{The last majority with odd coefficients.}
+Use the fibers of $\ell^r$ in Section~\ref{geometry}. For any forbidden triple of sets $(E,F,G)$ the analogue of \eqref{fiberthree} consists of
+\[
+             f_E^r(x),\quad f_G^r(y),\quad f_F^{r+1}(z),
+                     \qquad ax+by=ez.
+\]
+In the endpoint cosets multiplication by $a,b$ bijects their direction group $\ker\ell^r$ because $a,b$ are odd. Multiplication by $c$ sends the center coset onto the sum coset with constant multiplicity. Indeed $\ell$ maps $\ker\ell^{r+1}$ onto $\ker\ell^r$, where $e$ is invertible even when negative. For example, if $\ell^{r+1}y_0=z$, then $\ell^r(cy_0)=ez$. The lifts of $z$ have full image $cy_0+\ker\ell^r$, with equal fiber sizes. A subset of relative size $\theta$ therefore has image of relative size at least $\theta$. On the base torus $z\mapsto ez$ preserves Haar probability for either sign of $e$. Thus the same finite group bound \eqref{two} gives both inequalities following \eqref{fiberthree} when all three fractions are positive.
+
+Take the last majority as before, using uniform convergence of the grid averages of continuous majorants with mesh $\ell^{-r}$. In the argument for \eqref{sumsharp} multiply the first two level sets by $a,b$ and the third by $e$ before taking the sum and testing exclusion. If the majority belongs to the other endpoint interchange $a,b$. All three measures can only increase. This also covers the two majority sets when both exist. The empty-level argument uses $\ell\cdot\{g>0\}\subset\{w>0\}$. Hence $\Phi(w)\le1-2\eta$. For the overlap induction at level $s$, take each preimage $x$ with $\ell x=z$ and put $y=x$. Then $ax+by=cx=e(\ell x)=ez$. In particular, if both central fractions at $z$ at level $s+1$ are positive, each successor fraction at $x$ at level $s$ is at most $1-f_V^s(x)$ by the first fiber bound. This holds trivially if an endpoint is empty. With $q_n=f_{A_n}^s+f_{B_n}^s$, the same three cases prove \eqref{overlap} using \eqref{newtrans}. The disjoint pairing of positive terms yields $(4N-2)\eta<N(1-2\eta)$, a contradiction.
+
+\heading{Weak stability.}
+Keep $d$ in the offsets. Use the correspondence and projection of Section~\ref{weak} with these three shifts. Padding the prime-step formula with ones as above gives, for almost every residue and unit,
+\[
+              T_{a,b}(F_{r-dbu},F_r,F_{r+dau})=0 .
+\]
+The connected step is Haar by surjectivity of multiplication by $d$. Use the same torus reduction, trimming to a common mass between $1/4$ and $\min(\delta,1/2)$. Retain density points, as proved above, on the good slices. This is jointly measurable by using ball averages at radii $1/j$. Consecutive volumes have ratio tending to one, so these radii detect density one. It gives pointwise avoidance on almost every admissible triple of slices.
+
+Define $U_j$ as in Section~\ref{weak} now for fibers of $\ell^j$. The Fourier proof of spreading uses $\ell^j\widehat Q$ and is unchanged. Write $f,g$ for the endpoint fractions at level $j$ and $h$ for the central fraction at level $j+1$. When both endpoint residues are outside $U_j$ their positive supports have measures at most $1/2$. The same integration in $t$ gives two nonempty levels $\{f>t\},\{g>1-t\}$ with total measure above $1/2$. The first finite fiber bound uses only pointwise avoidance and counting, even for noncompact slices. Thus the sum of their $a,b$ multiples misses $e\cdot\{h>0\}$. Use compact subsets of the two levels with total measure still above half and apply \eqref{conn}. This compact sum has measure above half, since nonzero multipliers cannot decrease the measure of compact sets. Its preimage under multiplication by $e$ has the same measure and misses $\{h>0\}$. Thus the central residue, if good, lies outside $U_{j+1}$. We obtain
+\[
+  \one_{U_{j+1}\setminus E}\le P_{d|b|}\one_{U_j}+P_{d|a|}\one_{U_j}
+                   \quad\text{almost everywhere}.
+\]
+Both operators have the small-set bound of Section~\ref{weak}. Squaring and integrating gives $|U_{j+1}|\le\varepsilon+o(|U_j|)$ uniformly for small $|U_j|$. In detail, first fix $\varepsilon<1/4$ so the two squared norms, each doubled, sum to at most $|U|/2$ for $|U|\le2\varepsilon$. Then choose the quotient and the bad slices with $|E|\le\varepsilon$. Induction gives $|U_j|\le2\varepsilon$ at every level, contradicting spreading.
+\end{proof}
+
+
+
+\newpage
+\section{Prime factors and conditional means}\label{sec:prime}
+We return to probability normalization. Measure a prime $p\mid n$ for $n>1$ by $t_p=8\log p/\log n$. At $n=1$ use the empty multiset. A marked tuple consists of distinct primes, ordered unless stated otherwise. Its size is the sum of its $t_p$. Two elementary consequences of counting divisors will be useful.
+
+\heading{One-site distribution.}
+For fixed $\eta>0$, take bounded real functions of the multiset of sizes of distinct prime divisors in $[\eta,8]$, continuous apart from finitely many hyperplane cuts for each possible count. These include bin counts. For $j$ ordered marks the limiting factorial measure is
+\begin{equation}\label{prime}
+ \one_{t_1+\cdots+t_j<8}\prod_{\ell=1}^j\frac{\dd t_\ell}{t_\ell}.
+\end{equation}
+The same means hold within each fixed residue class, normalized by its size.
+
+Here and below hyperplanes used for cuts have zero measure for the corresponding distinct marks. To prove the formula, freeze the denominator at $\log X$ on $(X,2X]$. On $[\eta,8]$ the reciprocal prime measures converge to $\dd t/t$ by Mertens' theorem. Diagonals cost $o(1)$ by $\sum_{p>X^{\eta/8}}p^{-2}=o(1)$. For product $d\le X^{1-\delta}$, each admissible tuple contributes $1/d+O_q(1/X)$ to a normalized fixed class by coprimality. There are $O_j(X^{1-\delta})$ tuples since the product determines them up to order. For $X^{1-\delta}<d\le2X$ use $q/X\le2q/d$. Then the contribution is $O_q(1/d)$ and the limiting reciprocal mass vanishes with $\delta$. The strip argument also handles frozen boundaries, including primes near the upper endpoint. The number of marks is bounded in terms of $\eta$. Factorial moments of counts therefore determine the finite count law by interpolation. Refining bins gives the claimed functions, using \eqref{prime} to remove boundary strips. Dyadic summation gives ordinary prefix means.
+
+\heading{Conditioning on the component and the residue.}
+For each such test retained in the system, its conditional mean given the component and $R$ equals its ordinary limiting mean. We also allow continuous functions of retained coordinates that represent such tests, in particular the products of $X$ with the truncated weights. All simultaneous assertions below concern a fixed countable family. We give the argument because ordinary means alone would be insufficient. Freeze all bins at the right endpoint $x_i$ of $I_i$. The coordinate change is $O(\log\log x_i/\log x_i)$ uniformly there. For a fixed bin boundary the crossed prime band has reciprocal mass $o(1)$. On each full dyadic block, multiples of a product $d$ in that block's relevant range have relative frequency $O(1/d)$. Two partial blocks cost $O(1/\log\omega_i)$. Insert the unfrozen binned test first. On every full block, the $O(1/d)$ bound controls the mass within distance $\rho$ of any hyperplane cut by the corresponding reciprocal-prime integral plus $o(1)$. This is uniform as the least block scale grows. Let $\rho$ decrease, using uniform continuity on each remaining compact piece. For a fixed binning, freezing now changes only the single-prime boundary bands. More explicitly, for a fixed bounded test $f$ of the bin counts, let $f_i$ use the frozen bins, and let $\mathcal B_i$ be the union of the crossed prime bands. For each fixed $h$,
+\[
+ \frac1{\log\omega_i}\sum_{n\in I_i}\frac{|f(n+h)-f_i(n+h)|}n
+ \ll_{f,h} \frac1{\log\omega_i}+\sum_{p\in\mathcal B_i}\frac1p=o(1).
+\]
+On any full dyadic block of scale $Y$ only $p\le 3Y$ can appear, so the count of multiples after translation is at most $Y/p+1\ll Y/p$.
+
+We extend the generating-function argument of \cite[Section 4]{T} to several bins. For counts $N_j$ in the frozen bins interpolate by products $\prod_j z_j^{N_j}$ with real $0<z_j\le1$, using distinct nodes for each coordinate up to its bounded count. Count distinct primes. For $B_0=\lfloor8/\eta\rfloor$ we have $(B_0+1)\eta/8>1$. Hence $\sum N_j\le B_0$ on $[1,2x_i]$ for all sufficiently large $i$. These products define real multiplicative functions bounded by one, taking the value $z_j$ at every positive power of a prime in bin $j$.
+
+For every fixed small $\epsilon>0$, \eqref{prime} on $[x_i,2x_i]$ gives Definition 1.1 of \cite{T} for each such function $g$. Indeed, with $x=x_i$,
+\[
+ \left|\frac1x\sum_{\substack{x\le n\le2x\\ n\equiv a\bmod q}}g(n)
+ -\frac1{qx}\sum_{x\le n\le2x} g(n)\right|\le\frac\epsilon q
+ \qquad(1\le a\le q\le\epsilon^{-1})
+\]
+for all large $i$, since only finitely many classes occur. Primes between $x_i$ and $2x_i$ affect only $O(1/\log x_i)$ of these integers. Discard initial indices to have $1\le\omega_i\le\log x_i$. Extend by $\omega(x)=1$ on $[1,x_1)$ and $\omega_i$ on $[x_i,x_{i+1})$. This tends to infinity and satisfies $1\le\omega(x)\le\log(3x)$ throughout, as required in \cite[Theorem 1.4]{T}.
+
+For each fixed $h>0$, Theorem 1.4 of \cite{T} applies to any two of these varying real multiplicative functions $g_1,g_2$. Only $g_1$ needs the displayed condition. It gives
+\[
+ \frac1{\log\omega_i}\sum_{n\in I_i}\frac{g_1(n)g_2(n+h)}n
+ =\prod_{k=1}^2\left(\frac1{x_i}\sum_{x_i\le n\le2x_i}g_k(n)\right)
+  +o_{\epsilon\to0}(1)
+\]
+for $i$ sufficiently large depending on $h,\epsilon,\omega$, up to vanishing endpoint errors. This covers all cross terms in the finite interpolation. Stationarity gives negative lags for autocorrelations. Take $i\to\infty$ before $\epsilon\downarrow0$, then refine the fixed bins. Errors in two-point tests are bounded by the sum of the single-site $L^1$ errors times fixed uniform bounds on the binned tests. These tests may be formed by evaluating at one representative per bin configuration before interpolation.
+
+Consequently, for a real one-site statistic centered by its ordinary limiting mean, say $Z$, we have $\int Z_0Z_h\,\dd\mu=0$ for $h\ne0$. The squared norm of $L^{-1}\sum_{j=1}^L Z_{qj}$ is $\|Z\|_2^2/L$. Every summand has the same conditional expectation given the invariant field $\cI$ and $R\bmod q$, since both are fixed under $S^q$. This expectation is zero. Increasing $q$ through factorials proves $\E(Z\mid\cI,R)=0$. This gives precisely the asserted means in almost every component and almost every residue. It does not yet give a constant Kronecker projection.
+
+\heading{The full Kronecker projection.}
+Let $H$ be a finite real linear combination of bounded sums over marked tuples of size at most $2$, with bounded piecewise polynomial summands cut by finitely many hyperplanes as above, initially with $t_p\ge\eta$ and total size at most $2-\delta$, for fixed $\eta,\delta>0$. For up to four distinct fixed shifts the product mean factors into the individual means. Freeze the size denominators at $\log X$ on a dyadic block of scale $X$, retaining the same numerical cutoffs. The frozen sums are uniformly bounded since there are only $O_\eta(1)$ eligible prime divisors of any one shifted argument. There are $O_\eta(X^{(2-\delta)/8})$ products per site with bounded multiplicities. The Chinese remainder theorem gives the product of reciprocal moduli with total normalized error $O_\eta(X^{-\delta/2})$ or smaller. Here one multiplies at most four counts of possible moduli and divides by $X$ for the rounding error. Consider a tuple of moduli with a prime shared across sites. Its joint count is zero, since no prime at least $X^{\eta/8}$ can divide a fixed nonzero shift difference once $X$ is large. The reciprocal diagonals separately cost $O_\eta(X^{-\eta/8})$ by the sum of inverse squares. Indeed one sums $p^{-2}$ over a shared prime and the remaining reciprocal sums are bounded in terms of $\eta$ and the fixed lists. Freezing errors vanish as in \eqref{prime}. The means pass to the logarithmic law by partial summation.
+
+For each retained truncation write $Z=H-\E H$. Fix $a\ne0$. The four shifts below are distinct unless $h=0,\pm a$, so the integral vanishes at all other $h$. The mean ergodic theorem gives
+\[
+ \|\E(Z_0Z_a\mid\cI)\|_2^2=
+ \lim_{L\to\infty}\frac1L\sum_{h=1}^L\int Z_0Z_aZ_hZ_{h+a}\,\dd\mu=0.
+\]
+Intersecting over all lags and the countable test family, we obtain vanishing nonzero-lag autocorrelations in almost every component. The spectral measure there is a multiple of Haar measure on the circle by uniqueness of Fourier coefficients. It has no atoms, including at frequency zero. Thus $\mathcal P H=\E H$ there, with the same global constant, since $Z$ was centered by the global mean. The order of conditioning matters. A globally atomless spectral measure can be a mixture of atomic measures. The fourth moment makes each nonzero-lag correlation vanish inside almost every component before we use its spectral measure.
+
+\section{The square and the nine-tenths calculation}\label{sec:square}
+For a finite nondecreasing list $\lambda=(\lambda_1,\ldots,\lambda_j)$ of positive integers put
+\[
+ M_\lambda(n)=\sum_{\substack{p_1,\ldots,p_j\mid n\ {\rm distinct}\\
+                       t_{p_1}+\cdots+t_{p_j}\le1}}
+                 \prod_{\ell=1}^j t_{p_\ell}^{\lambda_\ell},
+ \qquad M_\varnothing=1 .
+\]
+Write $B=\sum_\lambda b_\lambda M_\lambda$ with finitely many real coefficients, and $H=B^2$. Each sum is bounded by $8^j$ since $\sum_{p\mid n}t_p\le8$ and $t_{p_\ell}^{\lambda_\ell}\le t_{p_\ell}$ for $t_{p_\ell}\le1$, $\lambda_\ell\ge1$. Expanding the square and amalgamating repeated marks leaves distinct tuples of total size at most $2$.
+
+The preceding projection argument applies after truncation. The mean of $\sum_{p\mid n,\ t_p<\eta}t_p$ is $O(\eta)+o(1)$ by $\sum_{p\le z}\log p/p=\log z+O(1)$. For a list of length $j\ge1$, the sum of all terms involving a tiny prime is bounded by $j8^{j-1}$ times this sum. Choose a tiny position and drop the distinctness constraint at the other positions, using positivity of the exponents and the individual size cutoff $1$. The same control up to a fixed factor holds after squaring since the linear combinations are uniformly bounded. At fixed $\eta$ also impose list size at most $1-\delta/2$ before squaring. This bounds each union by $2-\delta$. Use positive reciprocal integers for both cutoffs. With $\eta$ fixed, \eqref{prime} makes the strip loss vanish as $\delta\downarrow0$. Then send $\eta\downarrow0$. The absolute differences of the weight coordinates, also after multiplication by $X$, are continuous cylinder tests. Thus partial summation transfers these bounds to $L^1$ convergence in the limiting law. The truncations have one common bound by the triangle inequality applied to $B$. Choose a diagonal sequence of the two cutoffs in the indicated order of approximation. Taking a subsequence with summable errors gives $L^1$ convergence in almost every component. Conditional expectation is a contraction. This proves $\mathcal P H=q=\E H$, and the one-site result applied first to the truncated products and then by $L^1$ convergence gives the constant conditional mean $a_H=\E(HX)$ given the component and residue.
+
+In one component put $U=\{(r,y):(\mathcal P X)(r,y)>0\}$. Almost surely $X\le\one_U$ on pulling back to the system, since its integral over the complement is zero. Conditional on $r$ we obtain
+\begin{equation}\label{bound}
+ q|U_r|=\E(H\one_U\mid r)\ge \E(HX\mid r)=a_H .
+\end{equation}
+The sign $H\ge0$ is essential. If $q>0$ and $a_H/q>1/6$, take $\alpha=a_H/q$ in Proposition~\ref{supports}. Theorem~\ref{chainth} gives the required contradiction.
+
+The following moment calculations use limiting one-site means. They evaluate $q$ and $a_H$ by the preceding truncations and partial summation. Individual marked sums need not be additional coordinates of the stationary system.
+
+\heading{Two coefficients for $9/10$.}
+In the two square calculations below take $A=\{m:P^+(m)>m^\gamma\}$ with $7/8<\gamma<1$; Corollary~\ref{critcor} does not use the lower restriction $7/8$. Take $S_1=M_{(1)}$ and $B=2-S_1$. Formula \eqref{prime} gives $\E S_1=1$, $\E S_1^2=1+1/2$ from distinct and equal marks, so $q=3/2$. On $X=1$ the unique large prime has size $8-s$ with $0\le s<z=8(1-\gamma)<1$. The unnormalized law of $s$ is $\dd s/(8-s)$ by \eqref{prime}. Every remaining prime has size at most $s$, so $S_1=s$ in the limit. Indeed the only discrepancy is from repeated prime powers. The mean of $\sum_{p^j\mid n,\,j\ge2}\log p$ is bounded by $\sum_p\log p/(p(p-1))<\infty$. Dividing by $\log n$ removes this discrepancy in mean, by splitting a prefix at its square root. On $I_i$ use $\log n\ge \frac12\log x_i$ for large $i$ and the nonnegative partial summation estimate in Section~\ref{sec:limit}.
+
+For $\gamma=9/10$ the entire numerical argument is
+\[
+ \frac{a_H}{q}=\frac23\int_0^{4/5}\frac{(2-s)^2}{8-s}\,\dd s
+ >\frac1{12}\int_0^{4/5}(2-s)^2\,\dd s
+ =\frac{196}{1125}>\frac16 .
+\]
+The lower bound $196/1125$ exceeds $1/6$ by $17/2250$, so the actual excess is larger. In particular $196/1125>8/(6\cdot 8-2)$, so eight levels already give a contradiction by Theorem~\ref{chainth}. This proves the case $\gamma=9/10$ of Theorem~\ref{primeth} without a numerical optimization.
+
+\heading{Four coefficients for $.932$.}
+Put $D_2=M_{(2)}$, $R_2=M_{(1,1)}$ and $B=4-7S_1+6D_2+2R_2$. The moment matrix of $(1,S_1,D_2,R_2)$ is
+\[
+ \begin{pmatrix}
+ 1&1&1/2&1/2\\1&3/2&5/6&5/6\\
+ 1/2&5/6&1/2&5/12\\1/2&5/6&5/12&2/3
+ \end{pmatrix}.
+\]
+For instance the last entry is $1/4+4\int_0^1t(1-t)^2\,\dd t+2\int_{t+u\le1}tu\,\dd t\,\dd u$ from zero, one and two shared marks. The general rule is \eqref{matching} below. Multiplying the matrix by $(4,-7,6,2)^{\top}$ gives $(1,1/6,0,0)^{\top}$, hence $q=17/6$.
+
+On $X=1$ the remaining distinct primes have total size at most $s<1$. Every ordered pair of them is therefore eligible, and $R_2=S_1^2-D_2=s^2-D_2$ in the limit. With the large prime marked, \eqref{prime} imposes only that the additional marks have total size below $s$. The conditional first two moments of $D_2$ are
+\[
+ \int_0^s t\,\dd t=s^2/2,\qquad
+ \int_0^s t^3\,\dd t+\int_{t+u\le s}tu\,\dd t\,\dd u=7s^4/24.
+\]
+All simplex variables are nonnegative. These conditional formulas denote the disintegration of \eqref{prime} with respect to $\dd s/(8-s)$. Given $s$ we have $B=4-7s+2s^2+4D_2$ in the limit and $\operatorname{Var}(D_2\mid s)=s^4/24$. Thus the conditional square has mean
+\[
+ P(s)=(4-7s+4s^2)^2+2s^4/3
+     =16-56s+81s^2-56s^3+\tfrac{50}3s^4 .
+\]
+For $\gamma=233/250$ put $z=68/125$. The exact ratio is $(6/17)\int_0^z P(s)/(8-s)\,\dd s$. For a closed form, polynomial division at $8$ gives
+\[
+ \frac{a_H}{q}=\frac{2}{17}\left(
+ 133040\log\frac{250}{233}-16624z-\frac{2099}2z^2
+ -\frac{232}3z^3-\frac{25}2z^4\right).
+\]
+To compare with $1/6$ we can avoid subtracting large terms. Replacing the reciprocal by the first four terms of its geometric series gives a strict lower bound since the omitted remainder is $(s/8)^4/(8-s)$, positive for $0<s\le z$. Thus
+\[
+ \frac{a_H}{q}>
+ \frac6{17}\int_0^{68/125}\left((4-7s+4s^2)^2+\frac{2s^4}3\right)
+ \sum_{j=0}^3\frac{s^j}{8^{j+1}}\,\dd s
+ =\frac{16719835857871673}{100135803222656250}>\frac16.
+\]
+
+
+For an exact check on the rational evaluation, substitute $s=8t$ and write $u=z/8=17/250$. Integrating $P(8t)(1+t+t^2+t^3)$ term by term and including the factor $(6/17)u=3/125$ gives
+\[
+ \frac1{13125}\sum_{k=0}^7 c_k u^k,\qquad
+ \begin{aligned}
+ (c_0,\ldots,c_3)&=(5040,-68040,498960,-1883700),\\
+ (c_4,\ldots,c_7)&=(2792832,2350880,1781760,2688000).
+ \end{aligned}
+\]
+Horner evaluation gives $\sum c_k u^k=2191.502325562955923456$ exactly. This is greater than $13125/6=2187.5$. For the rational lower bound above, six times its numerator minus its denominator is $183211924573788$.
+
+\heading{Moments of marked sums.}
+For two lists $\lambda,\mu$ take every partial matching of their labeled positions, including the empty one. Matched positions denote the same prime. Add their exponents, leaving the unmatched ones unchanged. Call the resulting multiset of exponents $\nu$, put $D=\sum_{\xi\in\nu}\xi$, and let $u,v$ be the exponent sums of the unmatched positions in the two original lists. Each matching contributes
+\begin{equation}\label{matching}
+ C_\nu=\frac{\prod_{\xi\in\nu}(\xi-1)!}{D!},\qquad
+ \begin{cases}
+ C_\nu\binom{u+v}{u}&\text{to the ordinary moment},\\
+ C_\nu s^D&\text{to the conditional moment at }s .
+ \end{cases}
+\end{equation}
+Indeed the conditional region is a simplex of side $s<1$. In the ordinary region, fix the shared sizes of sum $r$. The two sets of remaining variables use separate simplexes of side $1-r$. They supply $(1-r)^{u+v}/(u!v!)$ times their factorial factors. Integrating the shared variables gives $(u+v)!/D!$ times their factorial factors. With no shared marks the same expression is the product of the two integrals. These identities follow by repeated beta integration for nonnegative integer powers. All exponents are positive. Monotone convergence removes the upper strips and then the lower truncation in each nonnegative matching integral before summing with signed coefficients. In the ordinary moment all distinct marks together have size at most $2<8$, so no further constraint in \eqref{prime} intervenes. In the conditional moment the large mark of size $8-s$ accounts for the simplex cutoff at $s$.
+
+\heading{Proof of Theorem~\ref{primeth}.}
+Suppose the triple conclusion fails at $\gamma=233/250$. Sections~\ref{sec:limit}--\ref{sec:common}, Section~\ref{sec:prime} and \eqref{bound} with the four-term square give support masses above $1/6$ in almost every component and residue. Theorem~\ref{chainth} gives a contradiction. Since $P^+(m)>m^{233/250}$ implies $P^+(m)>m^{9/10}$, the case $\gamma=9/10$ follows. The two-term square proves that case directly. The shift clause is proved in Section~\ref{arbitrary}.
+
+\heading{Smaller exponents without a weight.}
+The obstruction alone, with the trivial weight, reaches every exponent below $\exp(-1/6)$. By inclusion, Theorem~\ref{primeth} already implies this, also for any three distinct fixed shifts. The corollary shows what the unweighted $1/6$ threshold gives directly. It needs no square weight and no fourth-moment projection.
+\begin{cor}\label{critcor}
+For $0<\gamma<\exp(-1/6)$,
+\[
+ \underline d\{n\ge1: P^+(n+j)>(n+j)^\gamma\text{ for }1\le j\le3\}>0 .
+\]
+\end{cor}
+\begin{proof}
+For $\gamma\le1/2$ the assertion follows by inclusion from any exponent in $(1/2,\exp(-1/6))$. So assume $1/2<\gamma<\exp(-1/6)$. Suppose the conclusion fails. Take $B=1$ in \eqref{bound}, so $H=1$ and $q=1$. For $\gamma>1/2$ at most one prime has size above $8\gamma$, so $X$ is the count of such primes. By \eqref{prime} with one mark, $a_H=\E X=\int_{8\gamma}^8\dd t/t=-\log\gamma$. Section~\ref{sec:prime} gives this conditional mean in almost every component and residue. Thus \eqref{bound} gives support masses at least $-\log\gamma>1/6$. Proposition~\ref{supports} and Theorem~\ref{chainth} give a contradiction.
+\end{proof}
+\heading{Local density for the comparison with Tao and Teräväinen.}
+For $1/2<\gamma<1$, the set $\{n:P^+(n)>n^\gamma\}$ also satisfies \eqref{short} with density $-\log\gamma$. Stability is \eqref{stable}. We do not use this in the proofs. We give the details separately from the proof of Corollary~\ref{critcor}. The reference in \cite[Section 6, p.~45]{TT} is to \cite[Lemma 3.4]{T}, which has a sifting weight. We can use the major arc estimate \cite[Lemma 3.6]{T} directly, without appealing to the unsifted variant mentioned in \cite[Remark 3.5]{T}.
+
+Fix $q$ and a large integer $H$. Write $\exp_j$ for the $j$-fold exponential and choose $\epsilon$ by $H=\exp_3(1/\epsilon)$. Put $Q=\exp_2(\epsilon^{-2})$. On a dyadic interval $[Y,2Y]$ use $x=2Y$, $\omega(t)=1+\log t$ for $t\ge1$, and the real multiplicative function
+\[
+ g_x(n)=\one_{P^+(n)\le x^\gamma},\qquad
+ \delta_1=x^{-1}\sum_{x\le n\le2x}g_x(n).
+\]
+We have $1\le\omega(t)\le\min(t,\log(3t))$ and $x/\omega(x)\le Y=x/2$ for large $Y$. Uniformly for $x/\omega(x)\le y\le x$ and $1\le b\le r\le Q$,
+\[
+ \frac1y\sum_{\substack{y\le n\le 2y\\n\equiv b\bmod r}}g_x(n)
+       =\frac{1+\log\gamma}{r}+o_{x\to\infty}(1).
+\]
+Indeed \eqref{prime} gives this limit for the moving cutoff $n^\gamma$, since at most one prime exceeds it. Freezing costs $o(1)$ uniformly by summing $O(1/p)$ for primes between $(x/\omega(x))^\gamma$ and $(2x)^\gamma$. There are only finitely many classes for this $H$. In particular $\delta_1\to1+\log\gamma$, and \cite[Definition 2.3]{T} holds with parameters $(x,Q,2/Q,\delta_1)$ once $Y$ is sufficiently large.
+
+Every frequency $j/q$ lies, after reduction, in the major arcs of \cite[(3.5)]{T} once $q<(\log H)^5$. Lemma 3.6 there, with $X=Y$, bounds the mean over $Y\le v\le2Y$ of
+\[
+ \left|\frac1H\sum_{v\le n\le v+H}(g_x(n)-\delta_1)
+                       \exp(2\pi\mathrm i jn/q)\right|
+\]
+by $o_{\epsilon\to0}(1)$ for all large $Y$ at fixed $H$. Expand the residue indicator in the $q$ characters with $0\le j<q$ and use the triangle inequality. Integral and discrete short means differ by $O(1/H)$, as after \eqref{short}. Restoring the subtracted constant in a given class contributes $\delta_1/q+O(1/H)$ to the uncentered short mean. Restoring the moving cutoff costs $o(1)$ in the mean over $v$ by the same prime-band bound, with the last $H$ positions costing $O(H/Y)$. Complementing and summing dyadically proves \eqref{short}, taking the prefix limsup before sending $H$ to infinity.
+
+\newpage
+\section*{Use of AI tools}
+This work was developed with AI models (OpenAI GPT-6.3 Astra and Codex, Anthropic Fable and Claude, and Google Gemini 4 Neon). They helped find proofs, draft the text, write the verification scripts and Lean checks, and review the manuscript. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Balog} A. Balog, Problem in \emph{Tagungsbericht 41/1982}, Mathematisches Forschungsinstitut Oberwolfach, 1982. Cited via \cite[reference 1]{TT}.
+\bibitem{Dyson} F. J. Dyson, A theorem on the densities of sets of integers, \emph{J. London Math. Soc.} \textbf{20} (1945), 8--14.
+\bibitem{VdC} N. Elkies, \href{https://people.math.harvard.edu/~elkies/M259.06/vdc.pdf}{Exponential sums III, the van der Corput inequalities}, Math 259 lecture notes, Harvard University. Inequalities I and II, p.~1. The classical statements are published in S.~W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Math. Soc. Lecture Note Ser. 126, Cambridge University Press, 1991, Chapter 2. \href{https://doi.org/10.1017/CBO9780511661976}{doi:10.1017/CBO9780511661976}.
+\bibitem{EP} P. Erd\H{o}s and C. Pomerance, On the largest prime factors of $n$ and $n+1$, \emph{Aequationes Math.} \textbf{17} (1978), 311--321. \href{https://math.dartmouth.edu/~carlp/PDF/paper17.pdf}{Author copy}.
+\bibitem{FHK} N. Frantzikinakis, B. Host and B. Kra, Multiple recurrence and convergence for sequences related to the prime numbers, \emph{J. Reine Angew. Math.} \textbf{611} (2007), 131--144. \href{https://arxiv.org/abs/math/0607637}{arXiv:math/0607637}.
+\bibitem{GT} B. Green and T. Tao, Linear equations in primes, \emph{Ann. of Math.} \textbf{171} (2010), 1753--1850.
+\bibitem{GT2} B. Green and T. Tao, The Möbius function is strongly orthogonal to nilsequences, \emph{Ann. of Math.} \textbf{175} (2012), 541--566.
+\bibitem{GTZ} B. Green, T. Tao and T. Ziegler, An inverse theorem for the Gowers $U^{s+1}[N]$-norm, \emph{Ann. of Math.} \textbf{176} (2012), 1231--1372.
+\bibitem{H85} A. Hildebrand, On a conjecture of Balog, \emph{Proc. Amer. Math. Soc.} \textbf{95} (1985), 517--523.
+\bibitem{H89} A. Hildebrand, On integer sets containing strings of consecutive integers, \emph{Mathematika} \textbf{36} (1989), 60--70.
+\bibitem{HK} B. Host and B. Kra, Nonconventional ergodic averages and nilmanifolds, \emph{Ann. of Math.} \textbf{161} (2005), 397--488.
+\bibitem{K} M. Kneser, Summenmengen in lokalkompakten abelschen Gruppen, \emph{Math. Z.} \textbf{66} (1956), 88--110.
+\bibitem{Mac} A. M. Macbeath, On measure of sum sets. II. The sum-theorem for the torus, \emph{Proc. Cambridge Philos. Soc.} \textbf{49} (1953), 40--43.
+\bibitem{McN} R. McNamara, A counterexample to Hildebrand's conjecture on stable sets, \href{https://arxiv.org/abs/2312.08544v2}{arXiv:2312.08544v2}, Theorem 1.6. \href{https://doi.org/10.1017/fms.2026.10316}{\emph{Forum Math. Sigma} \textbf{14} (2026), e160}.
+\bibitem{JD} OpenAI, The joint Dickman law for consecutive integers, 24 September 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf}{Theorem 1.1}. Preprint.
+\bibitem{ERH} OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, 11 December 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{Corollary 1.2}. Preprint.
+\bibitem{Pouly} B. Pouly, An inverse theorem for affine correlations of multiplicative functions, \href{https://hexagonmath.org/2612.02133v1}{Hexagon 2612.02133v1}, 14 December 2026. Preprint.
+\bibitem{CompB} S. Shai, Squares, signed tests and the exponent $47/50$ for three consecutive largest prime factors, manuscript in preparation.
+\bibitem{Sh} A. Shields, Sur la mesure d'une somme vectorielle, \emph{Fund. Math.} \textbf{42} (1955), 57--60.
+\bibitem{Entropy} T. Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations, \emph{Forum Math. Pi} \textbf{4} (2016), e8.
+\bibitem{TK} T. Tao, An inverse theorem for an inequality of Kneser, \emph{Proc. Steklov Inst. Math.} \textbf{303} (2018), 193--219. \href{https://arxiv.org/abs/1711.04337v4}{arXiv:1711.04337v4}, equation (1).
+\bibitem{Struct} T. Tao and J. Teräväinen, The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures, \emph{Duke Math. J.} \textbf{168} (2019), 1977--2027. \href{https://arxiv.org/abs/1708.02610v2}{arXiv:1708.02610v2}, Proposition 3.5.
+\bibitem{TT} T. Tao and J. Teräväinen, Value patterns of multiplicative functions and related sequences, \emph{Forum Math. Sigma} \textbf{7} (2019), e33. \href{https://doi.org/10.1017/fms.2019.28}{doi:10.1017/fms.2019.28}. Definitions 1.4, 1.6--1.7, Definition 2.1, Theorems 1.8, 1.9, 1.12 and 2.2, Remark 2.5, Proposition 2.6 and Section 6.
+\bibitem{T} J. Teräväinen, On binary correlations of multiplicative functions, \emph{Forum Math. Sigma} \textbf{6} (2018), e10. \href{https://doi.org/10.1017/fms.2018.10}{doi:10.1017/fms.2018.10}. Definitions 1.1 and 2.3, Theorem 1.4, Lemmas 3.4 and 3.6, Remark 3.5, equation (3.5) and Section 4. See also \href{https://arxiv.org/abs/1710.01195v2}{arXiv:1710.01195v2}.
+\bibitem{Voj} V. Vojdanovski, Ordinary Chowla correlations of all orders, \href{https://hexagonmath.org/2612.02033v2}{Hexagon 2612.02033v2}. Preprint.
+\bibitem{Wang} Z. Wang, Sur les plus grands facteurs premiers d'entiers consécutifs, \emph{Mathematika} \textbf{64} (2018), 343--379.
+\bibitem{Zie} T. Ziegler, Universal characteristic factors and Furstenberg averages, \emph{J. Amer. Math. Soc.} \textbf{20} (2007), 53--97.
+\end{thebibliography}
+\end{document}

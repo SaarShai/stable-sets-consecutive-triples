@@ -1,0 +1,18 @@
+# TeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Lean build products
+.lake/
+
+# Operating system files
+.DS_Store
+._*
+
+# Local rebuilds
+build/

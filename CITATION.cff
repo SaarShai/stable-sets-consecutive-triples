@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Sharp density thresholds for consecutive triples in stable sets"
+authors:
+  - given-names: "Saar"
+    family-names: "Shai"
+preferred-citation:
+  type: article
+  title: "Sharp density thresholds for consecutive triples in stable sets"
+  authors:
+    - given-names: "Saar"
+      family-names: "Shai"
+  year: 2026
+  status: preprint
+  notes: "arXiv identifier to be added."

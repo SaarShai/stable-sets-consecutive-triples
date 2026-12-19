@@ -4,12 +4,15 @@ title: "Sharp density thresholds for consecutive triples in stable sets"
 authors:
   - given-names: "Saar"
     family-names: "Shai"
+    orcid: "https://orcid.org/0009-0002-2266-7909"
+repository-code: "https://github.com/SaarShai/stable-sets-consecutive-triples"
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Sharp density thresholds for consecutive triples in stable sets"
   authors:
-    - given-names: "Saar"
-      family-names: "Shai"
+    - family-names: Shai
+      given-names: Saar
+      orcid: "https://orcid.org/0009-0002-2266-7909"
   year: 2026
-  status: preprint
-  notes: "arXiv identifier to be added."
+  notes: "Working preprint"
+  url: "https://github.com/SaarShai/stable-sets-consecutive-triples/blob/main/paper/paperA.pdf"

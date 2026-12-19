@@ -3,7 +3,7 @@
 Repository name: `stable-sets-consecutive-triples`.
 It holds the paper by Saar Shai, its TeX source and three supplementary Lean 4 files.
 
-**Status:** preprint; arXiv identifier to be added.
+Working preprint.
 
 ## Summary
 

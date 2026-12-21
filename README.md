@@ -49,7 +49,7 @@ The following text is the "Use of AI tools" section of the paper, reproduced ver
 
 ## How to cite
 
-Please cite the paper as follows until an arXiv identifier is available.
+Please cite the paper as follows:
 
 > Saar Shai, *Sharp density thresholds for consecutive triples in stable sets*, preprint, 2026.
 
@@ -57,7 +57,7 @@ Please cite the paper as follows until an arXiv identifier is available.
 @unpublished{Shai2026StableTriples,
   author = {Saar Shai},
   title  = {Sharp density thresholds for consecutive triples in stable sets},
-  note   = {Preprint; arXiv identifier to be added},
+  note   = {Working preprint},
   year   = {2026}
 }
 ```
